@@ -1,0 +1,1524 @@
+/* Local workflow and delivery views. Theme colours and type follow the main conversation. */
+:root {
+  --hub-blue: #2457bb;
+  --hub-green: #006b57;
+  --hub-orange: #975006;
+  --hub-soft: color-mix(in srgb, var(--hub-blue) 7%, var(--od-card));
+}
+:root[data-desk-scheme="dark"] {
+  --hub-blue: #a2beff;
+  --hub-green: #73dfc3;
+  --hub-orange: #ffc987;
+}
+body:not(.compact) #room-workspace .studio-links {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:3px 1px;flex:none;margin:0;
+}
+body:not(.compact) #room-workspace .studio-links button,
+body:not(.compact) #room-workspace #thread-model {
+  display:flex;align-items:center;justify-content:flex-start;
+  background:transparent;box-shadow:none;color:var(--ink);font-size:13px;
+  line-height:1.45;gap:7px;border:0;padding:8px 7px;border-radius:9px;
+  min-width:0;min-height:32px;white-space:nowrap;position:relative;
+}
+body:not(.compact) #room-workspace .studio-links svg {
+  width:16px;height:16px;color:color-mix(in srgb,var(--ink) 76%,var(--hub-blue));flex:none;
+}
+body:not(.compact) #room-workspace .studio-links button:hover,
+body:not(.compact) #room-workspace #thread-model:hover {background:var(--od-active)}
+body:not(.compact) #room-workspace #thread-model {padding:2px 5px;color:var(--muted);font-size:12px;min-height:25px}
+#room-workspace .hub-count {
+  color:var(--hub-orange);font-size:11px;font-weight:700;line-height:1.4;
+  padding:1px 3px;border-radius:5px;margin-left:auto;background:color-mix(in srgb,var(--hub-orange) 9%,transparent);
+}
+#room-workspace .studio-links [hidden],#room-workspace #thread-model[hidden],#room-workspace #flow-strip[hidden],
+#app-studio [hidden],#app-studio[hidden],body.compact #room-workspace .studio-links {display:none!important}
+#room-workspace #flow-strip {
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:7px;
+  color:var(--ink);background:var(--hub-soft);padding:9px 12px;margin:0 0 7px;
+  font-size:13px;border-radius:12px;min-width:0;overflow-wrap:anywhere;
+}
+#room-workspace #flow-strip .hub-row {font-size:12px}
+#app-studio {
+  color:var(--ink);background:transparent;display:flex;flex:1 1 0%;min-height:0;
+  width:100%;max-width:none;min-width:0;margin:0;padding:0;overflow:hidden;
+  font-size:14px;line-height:1.55;text-align:left;isolation:isolate;box-sizing:border-box;
+}
+#hub-main {display:flex;flex-direction:column;width:100%;min-height:0;min-width:0}
+#app-studio * {box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#app-studio .hub-scroll {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:26px clamp(24px,4cqw,74px) 48px;scrollbar-gutter:stable}
+#app-studio .hub-scroll>* {max-width:1380px;margin-inline:auto}
+#app-studio .hub-head,#app-studio .hub-heading,#app-studio .hub-toolbar,#app-studio .hub-feedback,
+#app-studio .hub-submit,#app-studio .hub-file {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+
+#app-studio nav,#app-studio .hub-row,#app-studio .hub-tabs,#app-studio #hub-actions,#room-workspace #flow-strip .hub-row {
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;
+}
+#app-studio button,#room-workspace #flow-strip button {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px 12px;min-height:34px;border-radius:9px;border:1px solid var(--od-border);
+  font:inherit;font-size:13px;line-height:1.4;font-weight:550;color:var(--ink);
+  background:var(--od-card);box-shadow:none;cursor:pointer;transition:background .14s ease;
+}
+#app-studio button svg,#room-workspace #flow-strip button svg {width:16px;height:16px;flex:none}
+#app-studio button:is(:hover,:active):enabled,#room-workspace #flow-strip button:hover {background:var(--od-hover)}
+#app-studio button:disabled,#room-workspace #flow-strip button:disabled {opacity:.46;cursor:default}
+#app-studio button.hub-primary,#room-workspace #flow-strip button.hub-primary {
+  background:var(--od-ink-btn);color:var(--od-ink-btn-text);border-color:transparent;
+}
+#app-studio button.hub-primary:is(:hover,:active):enabled,#room-workspace #flow-strip button.hub-primary:hover {
+  background:var(--od-ink-btn-hover);color:var(--od-ink-btn-text);
+}
+#app-studio button:focus-visible,#app-studio :is(input,select,textarea,summary):focus-visible,
+#room-workspace #flow-strip button:focus-visible,#room-workspace #access-button:focus-visible {
+  outline:2px solid var(--hub-blue);outline-offset:2px;
+}
+#app-studio button.hub-quiet,#app-studio .hub-head button,#app-studio .hub-tabs button {
+  background:transparent;border:0;color:var(--muted);white-space:nowrap;
+}
+#app-studio .hub-return {padding-bottom:17px}
+#app-studio #hub-close {display:inline-flex;width:auto;padding:3px 0;min-height:26px;flex:none;border:0;background:transparent;color:var(--muted);font-size:13px}
+#app-studio #hub-close:hover {color:var(--hub-blue)}
+#app-studio button[aria-pressed=true] {color:var(--ink);background:var(--od-active);font-weight:650}
+#app-studio .hub-heading {margin:0 auto 22px;align-items:center}
+#app-studio h2,#app-studio h3 {margin:0;color:var(--ink);font-size:24px;line-height:1.35;letter-spacing:-.02em;outline:none}
+#app-studio h3 {font-size:18px}
+#app-studio .hub-heading p,#app-studio .hub-hint {color:var(--muted);font-size:13px;line-height:1.65;margin:6px 0 0;white-space:pre-line}
+#app-studio small,#app-studio time {font-size:12px;line-height:1.6;color:var(--muted)}
+#app-studio .hub-feedback,#hub-error,#hub-status {
+  margin:0 0 14px;border-radius:12px;padding:11px 14px;color:var(--hub-green);background:color-mix(in srgb,var(--hub-green) 7%,var(--od-card));
+}
+#hub-error {background:color-mix(in srgb,var(--hub-orange) 9%,var(--od-card));color:var(--hub-orange)}
+#app-studio .hub-field {display:flex;flex-direction:column;align-items:stretch;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+#app-studio :is(input:not([type=checkbox]),textarea,select) {
+  border:1px solid var(--od-border-strong);border-radius:9px;background:var(--od-card);color:var(--ink);padding:9px 11px;
+  line-height:1.5;font-size:14px;font-weight:400;font-family:inherit;width:100%;max-width:100%;min-height:37px;
+}
+#app-studio select {padding-right:22px}
+#app-studio textarea {resize:vertical;min-height:80px;max-height:36vh}
+#app-studio .hub-toolbar {margin-bottom:20px}
+#app-studio .hub-toolbar select {width:auto;font-size:13px}
+#app-studio #hub-search {width:235px;max-width:100%;font-size:13px;background:var(--od-card-subtle)}
+#app-studio .hub-list {border-top:1px solid var(--od-border)}
+#app-studio .hub-delivery {display:grid;grid-template-columns:minmax(180px,24%) minmax(0,1fr);gap:20px}
+#app-studio .hub-file-tree,#app-studio .hub-pane {min-width:0;overflow-wrap:anywhere}
+#app-studio .hub-pane .hub-toolbar strong {flex:1;min-width:100px}
+#app-studio .hub-pane img {display:block;max-width:100%;max-height:44vh;object-fit:contain;margin:16px auto;border-radius:8px}
+#app-studio .hub-index {display:grid;align-content:start;max-height:47vh;overflow:auto;gap:3px;margin-top:9px}
+#app-studio .hub-index button {text-align:left;justify-content:flex-start;white-space:normal;overflow-wrap:anywhere;min-width:0}
+#app-studio #delivery-code {font:13px/1.65 Consolas,monospace;background:var(--od-card-subtle);white-space:pre-wrap;overflow-wrap:anywhere;max-height:42vh;overflow:auto;padding:15px;border-radius:12px;tab-size:2}
+@media(max-width:680px){
+  #app-studio .hub-delivery {grid-template-columns:minmax(0,1fr);gap:12px}
+  #app-studio .hub-index {max-height:24vh}
+  #app-studio .hub-file {flex-wrap:wrap}
+  #app-studio .hub-file .hub-text {flex-basis:100%}
+}
+#app-studio .hub-file,#app-studio .hub-task-row {border-bottom:1px solid var(--od-border);padding:4px 0}
+#app-studio .hub-file {padding:15px 6px;flex-wrap:nowrap}
+#app-studio .hub-file .hub-text {flex:1}
+#app-studio .hub-task,#app-studio .hub-model-row {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto 20px;width:100%;gap:15px;
+  text-align:left;padding:12px;border:0;font-weight:400;background:transparent;
+}
+#app-studio .hub-model-row {grid-template-columns:minmax(0,1fr) auto auto 20px}
+#app-studio .hub-text {display:grid;gap:3px;min-width:0;flex:1}
+#app-studio .hub-text :is(strong,small) {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#app-studio .hub-text strong {font-size:14px;font-weight:600}
+#app-studio .hub-pill {
+  color:var(--muted);background:var(--od-canvas);font-size:12px;padding:4px 8px;border-radius:8px;
+  font-weight:600;white-space:nowrap;text-align:center;min-width:65px;
+}
+#app-studio .hub-pill[data-tone=live] {background:var(--hub-soft);color:var(--hub-blue)}
+#app-studio .hub-pill[data-tone=ok] {color:var(--hub-green);background:color-mix(in srgb,var(--hub-green) 8%,var(--od-card))}
+#app-studio .hub-pill[data-tone=warn] {color:var(--hub-orange);background:color-mix(in srgb,var(--hub-orange) 9%,var(--od-card))}
+#app-studio .hub-empty {grid-column:1/-1;text-align:center;padding:64px 16px;border-radius:14px;background:var(--od-card-subtle)}
+#app-studio .hub-more {margin:16px auto;display:flex}
+#app-studio .hub-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#app-studio .hub-flow-card,#app-studio .hub-edit-stage,#app-studio .hub-review,#app-studio .hub-stage-summary {
+  display:flex;flex-direction:column;gap:14px;border-radius:17px;padding:19px;
+  background:var(--od-card);border:1px solid var(--od-border-strong);
+}
+#app-studio .hub-flow-card {min-height:310px;box-shadow:0 3px 10px #23386706}
+#app-studio .hub-flow-card>.hub-row:first-child {gap:9px}
+#app-studio .hub-flow-card>.hub-row:first-child svg {width:33px;height:33px;background:var(--hub-soft);color:var(--hub-blue);padding:7px;border-radius:9px}
+#app-studio .hub-flow-card:nth-child(3n+2)>.hub-row:first-child svg {color:var(--hub-green);background:color-mix(in srgb,var(--hub-green) 10%,var(--od-card))}
+#app-studio .hub-flow-card:nth-child(3n)>.hub-row:first-child svg {color:var(--hub-orange);background:color-mix(in srgb,var(--hub-orange) 9%,var(--od-card))}
+#app-studio .hub-flow-card>.hub-row:last-child {margin-top:auto;padding-top:10px}
+#app-studio .hub-flow-card button {padding:7px 9px}
+#app-studio .hub-steps {display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+#app-studio .hub-stage {flex:1 1 144px;display:flex;align-items:center;gap:10px;padding:10px;background:var(--od-card-subtle);border-radius:11px}
+#app-studio .hub-stage .hub-text {gap:1px}
+#app-studio .hub-stage .hub-text :is(strong,small) {white-space:normal}
+#app-studio .hub-stage .hub-text strong {font-size:13px}
+#app-studio .hub-stage>span {font:600 12px/1.5 Consolas,monospace;color:var(--muted)}
+#app-studio .hub-stage.is-active {background:var(--hub-soft)}
+#app-studio .hub-stage.is-active :is(strong,span) {color:var(--hub-blue)}
+#app-studio .hub-stage.is-before>span {color:var(--hub-green)}
+#app-studio .hub-flow-card .hub-steps {flex-direction:column;gap:2px}
+#app-studio .hub-flow-card .hub-stage {flex:0 0 auto;background:none;padding:5px 0;align-items:flex-start}
+#app-studio .hub-flow-card .hub-stage>span {padding-top:1px;color:var(--hub-blue)}
+#app-studio .hub-editor,#app-studio .hub-model-panel,#app-studio .hub-editor-list {display:grid;gap:16px}
+#app-studio .hub-model-panel {margin-top:15px}
+#app-studio .hub-model-panel .hub-toolbar {margin-bottom:0}
+#app-studio .hub-pair,#app-studio .hub-edit-head,#app-studio .hub-model-set,#app-studio .hub-module {display:grid;gap:13px;grid-template-columns:1fr 1fr}
+#app-studio .hub-edit-head,#app-studio .hub-module {grid-template-columns:1.4fr 1fr 1fr}
+#app-studio .hub-model-set {grid-template-columns:1fr auto auto;align-items:end}
+#app-studio .hub-model-set button {min-height:40px}
+#app-studio .hub-module {grid-template-columns:1fr 1.6fr 1.4fr;border-top:1px solid var(--od-border);padding-top:13px}
+#app-studio .hub-edit-stage {background:var(--od-card-subtle);border-color:var(--od-border)}
+#app-studio .hub-edit-stage .hub-row strong {margin-right:auto}
+#app-studio .hub-review {margin:14px 0}
+#app-studio .hub-check {display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-weight:500}
+#app-studio .hub-check input {flex:none;accent-color:var(--hub-blue);width:17px;height:17px;margin:3px 0 0}
+#app-studio .hub-stage-summary {background:var(--od-card-subtle);padding:15px;gap:8px;border:0}
+#app-studio .hub-stage-summary p {margin:0;white-space:pre-wrap}
+#app-studio .hub-assignment {display:grid;gap:7px;grid-template-columns:minmax(100px,.7fr) 1.4fr 1.6fr;font-size:13px;border-top:1px solid var(--od-border);padding:8px 0}
+#app-studio .hub-rules summary {font-weight:600;cursor:pointer;font-size:13px}
+#app-studio .hub-path {flex:1;font-size:13px;color:var(--muted)}
+#app-studio .hub-submit {padding:4px 0}
+#app-studio .hub-submit p {margin:0}
+#app-studio .hub-submit button {font-size:14px;padding:10px 18px}
+@container (max-width:440px) {
+  #room-workspace #access-button {width:auto;padding:0 4px;gap:4px}
+  #room-workspace #access-button span {display:inline;font-size:12px}
+}
+#app-studio .hub-board {border-top:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#app-studio .hub-column {display:flex;flex-direction:column;gap:9px;padding:10px;background:var(--od-card-subtle);border-radius:14px;min-width:0;min-height:235px}
+#app-studio .hub-lane-title,#app-studio .hub-card-top {display:flex;align-items:center;gap:8px;font-size:13px}
+#app-studio .hub-lane-title {padding:4px 3px 6px}
+#app-studio .hub-lane-title:before {content:'';width:7px;height:7px;border-radius:50%;background:var(--hub-green)}
+#app-studio [data-lane=todo] .hub-lane-title:before {background:var(--hub-blue)}
+#app-studio [data-lane=live] .hub-lane-title:before {background:#8269dd}
+#app-studio [data-lane=blocked] .hub-lane-title:before {background:var(--hub-orange)}
+#app-studio .hub-lane-title span,#app-studio .hub-card-top svg {margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+#app-studio button.hub-card-button {display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:13px 12px;border-radius:12px;font-weight:400;align-items:start;text-align:left;background:var(--od-card);box-shadow:0 2px 4px #14254705;transition:border-color .15s,box-shadow .15s}
+#app-studio button.hub-card-button:hover {border-color:var(--hub-blue);box-shadow:0 3px 14px #21466912}
+#app-studio .hub-card-button strong,#app-studio .hub-card-button small {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+#app-studio .hub-card-button strong {font-size:14px}
+#app-studio .hub-assignees {font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#app-studio .hub-card-button time {font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
+#app-studio .hub-rules pre {font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;padding:12px;border-radius:10px;background:var(--od-card-subtle)}
+#app-studio #fix-files {display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+@media (max-width:900px) {#app-studio .hub-board {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:550px) {
+  #app-studio .hub-board {grid-template-columns:minmax(0,1fr)}
+  #app-studio .hub-column {min-height:0}
+}
+@media (max-width:760px) {
+  #app-studio .hub-grid {grid-template-columns:minmax(0,1fr)}
+
+  #app-studio .hub-scroll {padding:16px;scrollbar-gutter:auto}
+
+  #app-studio h2 {font-size:21px}
+  #app-studio .hub-heading {margin-bottom:16px}
+  #app-studio .hub-edit-head,#app-studio .hub-module,#app-studio .hub-pair,#app-studio .hub-assignment {grid-template-columns:1fr}
+  #app-studio .hub-model-set {grid-template-columns:auto auto}
+  #app-studio .hub-model-set .hub-field {grid-column:1/-1}
+  #app-studio .hub-file {align-items:stretch;flex-direction:column}
+  #app-studio .hub-file .hub-text :is(small,strong) {white-space:normal}
+  #app-studio .hub-task,#app-studio .hub-model-row {gap:8px;padding:10px 0;grid-template-columns:auto minmax(0,1fr) 18px}
+  #app-studio .hub-task time {display:none}
+  #app-studio .hub-model-row {grid-template-columns:minmax(0,1fr) auto 18px}
+  #app-studio .hub-model-row>small {grid-area:2 / 1 / 3 / -1}
+  #app-studio .hub-tabs {gap:2px}
+  #app-studio .hub-tabs button {padding:6px 9px}
+  #app-studio .hub-review,#app-studio .hub-edit-stage,#app-studio .hub-flow-card {padding:14px}
+  #app-studio .hub-edit-stage .hub-row button {padding:6px}
+  #app-studio #hub-search {width:100%}
+}
+@media (max-width:355px) {
+
+  #app-studio .hub-scroll {padding:12px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #app-studio button,#room-workspace #flow-strip button {transition:none}
+}
+
+/* Workspace shell. Deliberately keep the compact native HUD independent. */
+:root[data-desk-theme=lake] {
+  --ink:#202124;--muted:#62666d;--faint:#74767c;--accent:#345be9;--accent-hover:#294bd2;
+  --od-canvas:#f7f7f8;--od-card:#fff;--od-card-subtle:#f6f6f7;--od-border:#e8e8ea;--od-border-strong:#dddddf;
+  --od-hover:#f0f0f2;--od-active:#eaeaec;--od-ink-btn:#232426;--od-ink-btn-hover:#393b3e;--od-ink-btn-text:white;
+  --od-user-bg:#f2f2f4;--od-user-ink:#202124;--od-user-muted:#61636a;--od-user-chip:white;
+  --hub-blue:#3053cf;--hub-green:#087256;--hub-soft:#eff3ff;
+}
+:root[data-desk-scheme=dark] {
+  --od-canvas:#111521;--od-card:#181d2b;--od-card-subtle:#202637;--od-hover:#242e46;
+  --od-active:#26365a;--od-ink-btn:#4a69ee;--od-ink-btn-hover:#536ff9;--od-ink-btn-text:#fff;
+  --hub-soft:#202f4d;--ink:#f1f4ff;--muted:#b4bfd2;--faint:#9ca9c0;
+}
+#desk-app:not(.compact) {display:block;height:100dvh;font-family:var(--desk-sans)}
+#desk-app:not(.compact) #room-workspace {
+  --left-panel:clamp(226px,16.45vw,268px);
+  --right-panel:clamp(275px,21vw,360px);
+  --bar:56px;
+  display:grid;grid-template-rows:var(--bar) minmax(0,1fr);
+  grid-template-columns:var(--left-panel) minmax(0,1fr) var(--right-panel);
+  height:100dvh;width:100%;background:var(--od-card);
+}
+#desk-app:not(.compact) #room-workspace.hide-history {--left-panel:0px}
+#desk-app:not(.compact) #room-workspace.hide-inspector {--right-panel:0px}
+#desk-app:not(.compact) #room-workspace main {grid-column:2;grid-row:2;height:100%;background:var(--od-card);min-height:0;overflow:hidden}
+#desk-app:not(.compact) #room-workspace main>[hidden],
+#desk-app:not(.compact) #room-workspace :is(.location,.quick-modes,.prefs,.quick-modes button,.hub-count,.studio-links button)[hidden],
+#desk-app:not(.compact) #room-workspace:not([data-view=room]) :is(#chat-location,#thread-options,#jump-team,#adapter-strip),
+#desk-app.compact #room-workspace :is(main,.toolbar,.sidebar) {display:none!important}
+#desk-app:not(.compact) #room-workspace #usage-workspace {
+  height:100%;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;min-width:0;
+}
+#desk-app:not(.compact) #room-workspace .sidebar {
+  grid-column:1;grid-row:1/3;padding:0 12px 12px;gap:4px;border:0;
+  background:var(--od-canvas);border-radius:0;box-shadow:none;min-width:0;
+}
+#desk-app:not(.compact) #room-workspace .desk-brand {
+  display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:10px;padding:0 8px;
+  color:var(--ink);font:inherit;font-weight:650;font-size:15px;letter-spacing:-.025em;
+  height:var(--bar);flex:none;box-shadow:none;background:none;border:0;margin:0;
+}
+#desk-app .desk-brand span {display:inline}
+#desk-app .desk-brand img {flex:none;width:24px;height:24px;object-fit:contain;border-radius:0;box-shadow:none}
+#desk-app:not(.compact) #room-workspace #new {
+  background:transparent;color:var(--ink);box-shadow:none;
+  border:0;display:flex;justify-content:flex-start;align-items:center;gap:11px;
+  width:100%;min-height:37px;margin:7px 0 0;padding:8px 11px;border-radius:9px;font-size:14px;font-weight:600;
+}
+#desk-app:not(.compact) #room-workspace #new:hover {background:var(--od-active)}
+#desk-app #new kbd {margin-left:auto;color:var(--muted);background:none;font-weight:400;font-size:11px;letter-spacing:.01em}
+#desk-app:not(.compact) #room-workspace .studio-links {
+  display:flex;flex-direction:column;gap:1px;padding:0;margin:0;border:0
+}
+#desk-app:not(.compact) #room-workspace .studio-links button {
+  min-height:36px;font-size:14px;font-weight:460;padding:7px 11px;gap:11px;line-height:1.5;
+  color:color-mix(in srgb,var(--ink) 84%,var(--muted));border-radius:9px;
+}
+#desk-app #room-workspace .studio-links svg {color:var(--muted);width:18px;height:18px;stroke-width:1.65}
+#desk-app:not(.compact) #room-workspace .studio-links button:hover,
+#desk-app:not(.compact) #room-workspace .studio-links button[aria-current] {
+  background:var(--od-active);color:var(--hub-blue)
+}
+#desk-app #room-workspace .studio-links button[aria-current] svg {color:currentColor}
+#desk-app #room-workspace .studio-links button[aria-current] {font-weight:650}
+#desk-app .sidebar .find-box {background:none;border:0;border-radius:9px;min-height:34px;gap:10px;margin:0;padding:0;box-shadow:none}
+#desk-app .sidebar .find-box:is(:hover,:focus-within) {background:var(--od-active)}
+#desk-app .sidebar .find-box svg {height:17px;width:17px}
+#desk-app #room-workspace .sidebar #filter-history {border:0;background:none;box-shadow:none;padding:0 9px 0 40px;font-size:14px}
+#desk-app #room-workspace .sidebar #filter-history:focus-visible {outline:2px solid var(--hub-blue)}
+#desk-app .sidebar .find-box input::placeholder {color:var(--ink)}
+#desk-app .sidebar .history-header {padding:18px 10px 2px}
+#desk-app .sidebar #shelf-name {font-size:12px;font-weight:550;color:var(--muted)}
+#desk-app .sidebar #history {scrollbar-width:thin;padding-top:0;min-height:12px}
+#desk-app .sidebar .chat-row {border-radius:8px}
+#desk-app .sidebar #history .chat-select {position:relative;height:35px;min-height:35px;border:0;box-shadow:none;padding:7px 34px 7px 10px;font-size:14px;border-radius:8px}
+#desk-app .sidebar #history .chat-select:hover {background:var(--od-hover)}
+#desk-app .sidebar #history .chat-select[aria-current=true] {background:var(--od-active);color:var(--ink)}
+#desk-app .sidebar #history .chat-select span {font-weight:440;line-height:1.6}
+#desk-app .sidebar #history .chat-select small {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#desk-app .sidebar #history .chat-select:is([data-status=running],[data-status=queued],[data-status=blocked],[data-status=waiting],[data-status=review],[data-status=failed])::after {
+  content:"";position:absolute;right:11px;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:#ca8221
+}
+#desk-app .sidebar #history .chat-select:is([data-status=running],[data-status=queued])::after {background:var(--od-ring-good)}
+#desk-app .sidebar #history .chat-row:is(:hover,:focus-within) .chat-select::after {display:none}
+@media (hover:hover){
+  #desk-app .sidebar #history .chat-row:not(:hover,:focus-within) .chat-row-menu {opacity:0}
+}
+#desk-app .sidebar .history-links {padding:10px 0 0;display:flex;justify-content:space-around;border:0}
+#desk-app .sidebar .history-links button {border:none;color:var(--muted);font-size:13px}
+#desk-app:not(.compact) #room-workspace .toolbar.desk-nav {
+  display:flex;grid-column:2/4;grid-row:1;align-items:center;gap:10px;
+  position:relative;z-index:8;width:100%;min-width:0;padding:0 23px;min-height:0;height:var(--bar);
+  margin:0;box-shadow:none;background:var(--od-card);border:0;border-radius:0;
+}
+#desk-app .toolbar-left {gap:12px}
+#desk-app .toolbar-left .location {font-size:14px;font-weight:590;color:var(--ink)}
+#desk-app .toolbar-left :is(.desk-crumb,.crumb-sep) {display:none}
+#desk-app :is(#chat-meta,#jump-team) {font-size:12px;white-space:nowrap;color:var(--muted);background:none;border:0;box-shadow:none;font-weight:440}
+#desk-app :is(#jump-team,#thread-options):hover {background:var(--od-hover)}
+#desk-app #room-workspace:not([data-view=room]) #chat-meta {display:none}
+#desk-app .desk-controls {gap:6px;margin:0;min-width:0;display:flex}
+#desk-app .desk-controls :is(#open-commands,.theme-picker,#monitor),#desk-app .toolbar #toggle-inspector {
+  display:inline-flex;gap:6px;justify-content:center;align-items:center;
+  min-height:32px;height:32px;margin:0;background:transparent;color:var(--muted);
+  box-shadow:none;border:0;font-size:13px;padding:5px 8px;border-radius:8px;
+}
+#desk-app .desk-controls #open-commands {min-width:0;padding:6px;background:none}
+#desk-app .desk-controls #open-commands :is(span,kbd),#desk-app .toolbar #toggle-inspector span {display:none}
+#desk-app .theme-picker select {font-size:12px;width:auto;margin:0;background:transparent;line-height:1.5}
+#desk-app .desk-controls :is(#open-commands,.theme-picker,#monitor):hover,#desk-app .toolbar #toggle-inspector:hover {color:var(--ink);background:var(--od-hover)}
+#desk-app .theme-label {display:none}
+#desk-app .toolbar #toggle-inspector {width:auto;white-space:nowrap}
+#desk-app .toolbar #toggle-inspector[aria-expanded=true] {color:var(--hub-blue);background:var(--od-active)}
+#desk-app #connection-slot {display:flex;align-items:center;padding-left:9px;border:0;min-width:0}
+#desk-app #connection-slot #agent-map {background:none;min-height:0;margin:0;border:0;box-shadow:none}
+#desk-app #connection-slot #connections {display:flex;align-items:center;padding:0;gap:0}
+#desk-app #connection-slot .wire,#desk-app #connection-slot .agent-node>span {display:none}
+#desk-app #connection-slot .agent-node {display:flex;padding:0;border-radius:50%;margin-left:-4px}
+#desk-app #connection-slot .agent-node b {height:30px;width:30px;border:2px solid var(--od-card);border-radius:50%;background:var(--od-card-subtle);box-shadow:none}
+#desk-app #connection-slot .agent-node:hover b {transform:translateY(-1px);box-shadow:0 0 0 1px var(--hub-blue)}
+#desk-app #connection-slot .agent-icon {width:19px;height:19px;border-radius:50%}
+#desk-app #connection-slot .agent-node[data-agent=codex] img {width:22px;height:22px;padding:3px}
+#desk-app:not(.compact) #room-workspace>.inspector {
+  grid-row:2;grid-column:3;height:100%;width:100%;padding:22px 17px;
+  margin:0;border-left:1px solid var(--od-border);border-width:0 0 0 1px;border-radius:0;box-shadow:none;background:var(--od-card-subtle)
+}
+#desk-app .inspector #panel-close {background:none;border:0;color:var(--muted);padding:4px}
+#desk-app:not(.compact) #room-workspace .panel {background:none;box-shadow:none}
+#desk-app:not(.compact) #room-workspace .inspector .usage-panel {border-top:1px solid var(--od-border);padding-top:16px}
+
+/* Home and focused writing area */
+#desk-app #room-workspace .content {--chat-max:848px;--pad:clamp(24px,6cqw,86px)}
+#desk-app #room-workspace:not(.reading,.planning) .content {background:var(--od-card)}
+#desk-app #room-workspace:not(.reading,.planning) #thread-scroll {margin-block:auto 0}
+#desk-app #room-workspace:not(.reading,.planning) .title {
+  padding:0;display:block;position:relative;text-align:center;background:none;isolation:isolate;
+}
+#desk-app #room-workspace:not(.reading,.planning) .title>div {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;min-height:132px;width:100%;padding:0 0 29px}
+#desk-app #room-workspace:not(.reading,.planning) #heading {font-size:clamp(28px,2.6cqw,30px);line-height:1.4;font-weight:525;letter-spacing:-.022em;margin:0}
+#desk-app #room-workspace:not(.reading,.planning) #subtitle {display:none}
+#desk-app #home-art {
+  display:block;position:static;width:122px;height:auto;pointer-events:none;overflow:visible;
+  contain:paint;isolation:isolate;will-change:transform
+}
+#desk-app #room-workspace:is(.reading,.planning) #home-art {display:none}
+#desk-app #room-workspace .content .compose-area {padding-bottom:2px}
+#desk-app #room-workspace .compose-modes {align-items:center;justify-content:space-between;gap:12px;padding:0 0 4px}
+#desk-app #room-workspace #roster {gap:4px;display:flex}
+#desk-app #room-workspace #roster button {
+  padding:6px 10px;gap:7px;border-radius:20px;box-shadow:none;border:0;
+  background:transparent;font-size:13px;line-height:1.45;color:var(--muted);font-weight:490
+}
+#desk-app #room-workspace #roster button[aria-pressed=true] {background:var(--od-card-subtle);color:var(--ink);font-weight:600}
+#desk-app #room-workspace #roster button:is(:hover,:focus-visible) {background:var(--od-active);color:var(--hub-blue)}
+#desk-app #room-workspace #roster button img {width:20px;height:20px}
+#desk-app #room-workspace #roster button[data-agent=codex] img {padding:3px;background:#171b26;filter:none;border-radius:50%}
+#desk-app #room-workspace .compose-modes .prefs {display:flex;align-items:center;gap:12px;font-size:13px}
+#desk-app #room-workspace .prefs .limit {color:var(--muted)}
+#desk-app #room-workspace #composer .compose-box {
+  position:relative;border-radius:24px;border:1px solid var(--od-border-strong);
+  padding:18px 16px 12px;background:var(--od-card);
+  box-shadow:none;
+  transition:border-color .17s ease;
+}
+#desk-app #room-workspace #composer .compose-box:focus-within {
+  border-color:color-mix(in srgb,var(--hub-blue) 53%,var(--od-card));
+  background:var(--od-card);box-shadow:none;
+}
+#desk-app #room-workspace:not(.reading,.planning) #composer #prompt {min-height:clamp(70px,9.3vh,102px);font-size:16px;line-height:1.65;padding:0 5px}
+#desk-app #room-workspace #composer #prompt::placeholder {color:var(--faint);font-size:15px;opacity:1}
+#desk-app #room-workspace #composer .composer-footer {padding-top:9px;border-top:0;gap:6px;align-items:center}
+#desk-app #room-workspace #composer .composer-actions {gap:6px}
+#desk-app #room-workspace #composer #send {display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:0;gap:0;line-height:1;font-size:0;height:36px;width:36px;min-height:36px;min-width:36px;padding:0;background:var(--od-ink-btn);color:var(--od-ink-btn-text);box-shadow:none}
+#desk-app #room-workspace #composer #send span {display:flex;padding:0;margin:0}
+#desk-app #room-workspace #composer #send svg {width:19px;height:19px;stroke-width:2.2}
+#desk-app #room-workspace #composer #send:enabled:hover {background:var(--od-ink-btn-hover)}
+#desk-app #room-workspace #composer #send:disabled {box-shadow:none;opacity:.48}
+#desk-app #room-workspace .compose-meta {padding-inline:4px;color:var(--muted)}
+#desk-app #room-workspace:not(.reading,.planning) #welcome {padding:0 0 clamp(28px,6vh,84px);margin-bottom:auto}
+#desk-app #room-workspace .quick-modes {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;width:100%;margin:15px 0 0}
+#desk-app #room-workspace .quick-modes button {
+  display:inline-flex;align-items:center;text-align:left;justify-content:center;gap:8px;
+  width:auto;min-width:0;min-height:34px;white-space:nowrap;padding:6px 11px;border:0;border-radius:12px;
+  background:transparent;color:var(--muted);line-height:1.5;font-size:13px;font-weight:460;box-shadow:none;transition:background .15s;
+}
+#desk-app #room-workspace .quick-modes button>svg {flex:none;width:17px;height:17px;padding:0;stroke-width:1.7;color:currentColor;background:none}
+#desk-app #room-workspace .quick-modes button small {display:none}
+#desk-app #room-workspace .quick-modes button:is([aria-pressed=true],:enabled:hover,:focus-visible) {background:var(--od-hover);color:var(--ink)}
+#desk-app #room-workspace #home-quota {
+  background:none;padding:0;margin:clamp(32px,6.5vh,84px) 0 0;border:0;border-radius:0;box-shadow:none
+}
+#desk-app #room-workspace #home-quota .home-quota-head {margin-bottom:12px;align-items:center}
+#desk-app #room-workspace #home-quota h2 {font-size:13px;font-weight:550;color:var(--muted)}
+#desk-app #room-workspace .home-quota-refresh {padding:4px 0;color:var(--muted);border:0;background:transparent;font-size:12px}
+#desk-app #room-workspace #home-quota-groups {gap:12px}
+#desk-app #room-workspace .quota-group {border:0;padding:1px 10px 1px 0;border-radius:0;background:var(--od-card);box-shadow:none}
+#desk-app #room-workspace #home-quota-notes {border:0;padding:0}
+#desk-app #room-workspace #home-quota-groups.is-empty {display:none}
+#desk-app #room-workspace #home-quota:has(.is-empty) :is(.home-quota-meta,h2) {display:none}
+#desk-app #room-workspace #home-quota:has(.is-empty) {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px}
+#desk-app #room-workspace #home-quota:has(.is-empty) :is(.home-quota-head,#home-quota-notes) {margin:0}
+#desk-app #room-workspace #home-quota:has(.is-empty) .home-quota-head {order:2}
+#desk-app #room-workspace #home-quota-notes>* {border:0;background:none;box-shadow:none}
+#desk-app #room-workspace #guide {justify-content:center;padding:6px 0;margin:3px 0;font-size:12px;color:var(--muted)}
+#desk-app #room-workspace #guide button {border:0;background:transparent;color:var(--hub-blue)}
+#desk-app #room-workspace.reading .content {--chat-max:848px}
+#desk-app #room-workspace.reading .compose-area {padding-bottom:16px}
+#desk-app #room-workspace.reading .title {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;padding:0}
+#desk-app #room-workspace.reading #composer .compose-box {padding:12px 16px}
+/* Keep the focused surface inexpensive to rasterize as the input moves. */
+#desk-app #room-workspace.reading #composer .compose-box:focus-within {
+  background:var(--od-card);border-color:color-mix(in srgb,var(--hub-blue) 53%,var(--od-card))
+}
+#desk-app #room-workspace.reading .compose-modes {justify-content:flex-end;padding-bottom:0}
+#desk-app #room-workspace.reading .compose-modes:has(#roster[hidden]) .prefs {display:none}
+#desk-app #room-workspace.reading #transcript {gap:32px;margin:32px 0 18px}
+#desk-app #room-workspace.reading #transcript .message {font-size:15px}
+#desk-app #room-workspace.reading #transcript .message.user {position:relative;border-radius:20px;border:0;box-shadow:none;padding:11px 17px;max-width:min(83%,720px)}
+#desk-app #room-workspace.reading #transcript .message.user>:is(strong,time) {display:none}
+#desk-app #room-workspace.reading #transcript .message.user>p {margin:0;line-height:1.7;font-size:16px;text-wrap:pretty}
+#desk-app #room-workspace.reading #transcript .message.user .chat-message-actions {position:absolute;top:100%;right:0;white-space:nowrap;flex-wrap:nowrap;margin:2px 0 0}
+@media(hover:hover){
+  #desk-app #transcript .message.user:not(:hover,:focus-within) .chat-message-actions {opacity:0}
+}
+#desk-app #room-workspace.reading #transcript :is(.answer,.peer) {border:0;box-shadow:none;background:none;border-radius:0;padding:0 2px}
+#desk-app #room-workspace.reading #transcript .message .markdown {font-size:16px;line-height:1.7;letter-spacing:normal}
+#desk-app #room-workspace #flow-strip {padding:11px 14px;border-radius:13px}
+
+/* Both SVG inks fade to transparent at the edge. No extra mask layer. */
+#desk-app #room-workspace .desk-brand:hover {color:var(--hub-blue)}
+#desk-app #app-studio .hub-flow-card {min-height:0;gap:18px;padding:20px 21px;border-color:var(--od-border);box-shadow:0 3px 10px #0c1b4104}
+#desk-app #app-studio .hub-flow-card h3 {font-size:17px;line-height:1.5;white-space:normal}
+#desk-app #app-studio .hub-flow-card>.hub-row:first-child {gap:13px}
+#desk-app #app-studio .hub-flow-card>.hub-row:first-child svg {width:41px;height:41px;padding:10px;border-radius:12px}
+#app-studio .hub-owners {display:flex;padding-left:6px}
+#app-studio .hub-owners img {width:28px;height:28px;object-fit:contain;padding:4px;border:2px solid var(--od-card);border-radius:50%;background:var(--od-card-subtle);margin-left:-4px}
+#app-studio .hub-owners img[data-agent=codex] {background:#182038}
+#desk-app #app-studio .hub-flow-card .hub-steps {flex-direction:row;gap:10px;align-items:center;background:var(--od-card-subtle);border-radius:11px;padding:15px}
+#desk-app #app-studio .hub-flow-card .hub-stage {flex:1 0 43%;gap:9px;align-items:center;padding:0}
+#desk-app #app-studio .hub-flow-card .hub-stage span {background:var(--od-card);color:var(--muted);border-radius:7px;padding:3px 5px;font-size:11px;border:1px solid var(--od-border)}
+#desk-app #app-studio .hub-flow-card .hub-row:last-child {padding-top:0;gap:8px}
+#desk-app #app-studio .hub-flow-card .hub-row:last-child button {border-radius:9px;padding-inline:13px}
+#desk-app #app-studio .hub-lane-title {padding:8px 4px 11px}
+#desk-app #app-studio .hub-column {min-height:clamp(335px,51vh,720px)}
+#desk-app #app-studio .hub-card-button {padding:15px;border:1px solid var(--od-border);border-radius:13px}
+#desk-app #app-studio .hub-card-button:enabled:hover {border-color:var(--hub-blue);background:var(--od-card)}
+#desk-app #room-workspace .desk-controls #access-fallback {flex:none}
+@media (max-height:800px) {
+  #desk-app:not(.compact) #room-workspace {--bar:54px}
+  #desk-app:not(.compact) #room-workspace .studio-links {padding-bottom:10px;margin-bottom:4px}
+  #desk-app:not(.compact) #room-workspace .studio-links button {min-height:34px;padding-block:5px}
+  #desk-app #room-workspace:not(.reading,.planning) .title>div {min-height:96px;padding-bottom:18px;gap:8px}
+  #desk-app #room-workspace:not(.reading,.planning) #heading {font-size:29px}
+  #desk-app #home-art {width:96px}
+  #desk-app #room-workspace:not(.reading,.planning) #composer #prompt {min-height:65px}
+  #desk-app #room-workspace #composer .compose-box {padding:14px 16px 10px}
+  #desk-app #room-workspace .compose-modes {padding-bottom:0}
+  #desk-app #room-workspace .quick-modes {margin-top:13px;gap:10px}
+  #desk-app #room-workspace .quick-modes button {padding:6px 9px;gap:8px}
+  #desk-app #room-workspace #home-quota {margin-top:18px}
+  #desk-app #room-workspace #home-quota .home-quota-head {margin-bottom:7px}
+  #desk-app #room-workspace .quota-group {padding:2px 10px 2px 0;gap:6px}
+  #desk-app #room-workspace #guide {margin:3px 0 0;padding:4px 0}
+  #desk-app #room-workspace:not(.reading,.planning) #welcome {padding-bottom:12px}
+}
+@media (max-width:1100px) {
+  #desk-app:not(.compact) #room-workspace {--left-panel:217px;--right-panel:0px}
+  #desk-app:not(.compact) #room-workspace.show-inspector>.inspector {
+    display:flex;position:fixed;inset:var(--bar) 0 0 auto;z-index:41;width:min(346px,96vw);height:auto;box-shadow:var(--od-shadow-lg);background:var(--od-card)
+  }
+  #desk-app .toolbar #toggle-inspector span,#desk-app .desk-controls .command-trigger :is(kbd,span),#desk-app .toolbar-left :is(.desk-crumb,.crumb-sep) {display:none}
+  #desk-app:not(.compact) #room-workspace .toolbar.desk-nav {padding:0 14px;gap:6px}
+}
+@media (max-width:720px) {
+  #desk-app:not(.compact) #room-workspace {--left-panel:0px;--bar:54px}
+  #desk-app:not(.compact) #room-workspace.show-history .sidebar {
+    display:flex;position:fixed;inset:0 auto 0 0;z-index:44;width:min(294px,88vw);height:auto;max-height:100dvh;box-shadow:var(--od-shadow-lg);padding:0 14px 10px
+  }
+  #desk-app:not(.compact) #room-workspace .toolbar.desk-nav {padding:0 8px;gap:4px}
+  #desk-app #room-workspace .toolbar-left {gap:4px}
+  #desk-app #connection-slot {padding-left:8px}
+  #desk-app #connection-slot .agent-node b {width:27px;height:27px}
+  #desk-app .desk-controls {gap:1px}
+  #desk-app .desk-controls #monitor {font-size:12px;padding:4px}
+  #desk-app .desk-controls .theme-picker {position:relative;width:30px;padding:3px}
+  #desk-app .desk-controls .theme-picker .theme-dot {width:15px;height:15px;background:linear-gradient(130deg,#56befc,#5559ed 55%,#c27ded)}
+  #desk-app .desk-controls .theme-picker #desk-theme {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+  #desk-app .desk-controls .theme-picker:focus-within {outline:2px solid var(--hub-blue)}
+  #desk-app .toolbar-left .location {font-size:13px}
+  #desk-app .toolbar-left #jump-team {font-size:12px;padding:3px 5px;white-space:nowrap}
+}
+@media(max-width:510px){
+  #desk-app #connection-slot {display:none}
+  #desk-app #room-workspace.show-inspector #connection-slot {display:flex}
+  #desk-app #room-workspace.show-inspector .toolbar-left .location {display:none}
+  #desk-app #room-workspace #panel-scrim {inset:0;z-index:19}
+}
+@media(max-height:560px){
+  #desk-app:not(.compact) #room-workspace .sidebar {overflow-y:auto}
+  #desk-app .sidebar #history {min-height:120px}
+}
+@container(max-width:915px) {
+  #desk-app #room-workspace .content {--pad:clamp(18px,3cqw,28px)}
+  #desk-app #room-workspace .quick-modes button {padding:6px 7px;gap:7px}
+  #desk-app #app-studio .hub-board {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #desk-app #app-studio .hub-column {min-height:180px}
+}
+@container(max-width:780px){
+  #desk-app #room-workspace .quick-modes {gap:5px}
+  #desk-app #room-workspace .quick-modes button {padding:6px 8px;gap:7px}
+  #desk-app #room-workspace #roster button {font-size:13px;padding:6px 8px;gap:6px}
+  #desk-app #room-workspace .compose-modes .prefs {gap:6px;font-size:12px}
+  #desk-app #room-workspace #composer .composer-footer {gap:3px}
+  #desk-app #room-workspace #composer .compose-box {padding-inline:12px}
+  #desk-app #room-workspace #composer #send {padding:0}
+  #desk-app #app-studio .hub-grid {grid-template-columns:minmax(0,1fr)}
+  #desk-app #app-studio .hub-scroll {padding:15px 18px}
+}
+@container(max-width:600px){
+  #desk-app #room-workspace .content {--pad:16px}
+  #desk-app #room-workspace:not(.reading,.planning) .title>div {min-height:110px}
+  #desk-app #room-workspace:not(.reading,.planning) #heading {font-size:26px;letter-spacing:-.025em}
+  #desk-app #room-workspace:not(.reading,.planning) #subtitle {font-size:13px}
+  #desk-app #home-art {width:88px}
+  #desk-app #room-workspace .compose-modes {gap:5px;flex-wrap:wrap}
+  #desk-app #room-workspace .compose-modes .prefs {margin:0 0 2px auto}
+  #desk-app #room-workspace #roster button {font-size:12px;padding:6px;gap:5px}
+  #desk-app #room-workspace #roster button img {width:17px;height:17px}
+  #desk-app #room-workspace #composer #send {height:34px;min-height:34px;width:34px;min-width:34px}
+  #desk-app #room-workspace .quick-modes button {padding-inline:10px;font-size:13px;gap:8px}
+  #desk-app #app-studio .hub-board {grid-template-columns:minmax(0,1fr)}
+  #desk-app #app-studio .hub-column {min-height:0}
+  #desk-app #app-studio .hub-file {flex-wrap:wrap}
+  #desk-app #app-studio .hub-file .hub-text {flex-basis:100%}
+}
+@container(max-width:460px){
+  #desk-app #room-workspace .quick-modes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #desk-app #room-workspace:not(.reading,.planning) #heading {font-size:23px}
+  #desk-app #room-workspace .compose-modes .prefs {margin:3px 0;width:100%;justify-content:space-between}
+  #desk-app #app-studio .hub-flow-card {padding:14px}
+  #desk-app #app-studio .hub-flow-card .hub-steps {flex-direction:column;align-items:stretch}
+  #desk-app #app-studio .hub-flow-card .hub-stage {flex:auto}
+}
+@media(prefers-reduced-motion:reduce) {
+  #desk-app #room-workspace #composer .compose-box,#desk-app #room-workspace .quick-modes button {transition:none}
+}
+
+#app-studio .hub-model-form {padding:18px 20px;background:var(--od-card-subtle);border-radius:14px}
+#app-studio .hub-model-form .hub-hint {margin-top:12px}
+#app-studio .hub-model-form .hub-prompt {margin-top:12px}
+#app-studio .hub-tabs button img {object-fit:contain;width:18px;height:18px;border-radius:50%}
+#app-studio .hub-tabs button img[data-agent=codex] {padding:3px;background:#161e32}
+#app-studio .hub-model-panel>.hub-toolbar {margin:2px 0}
+#app-studio .hub-model-panel .hub-model-row {border-radius:12px}
+#app-studio .hub-model-panel .hub-text small {white-space:normal}
+#app-studio .hub-model-form .hub-field span {color:var(--ink);font-weight:600}
+#app-studio .hub-model-panel>.hub-list {margin-bottom:30px}
+@container(max-width:550px) {
+  #app-studio .hub-model-form {padding:13px}
+  #app-studio .hub-model-panel .hub-toolbar .hub-row {width:100%}
+  #app-studio .hub-model-panel #hub-search {flex:1;min-width:110px}
+}
+
+/* A conversation owns the canvas. Put optional evidence beneath the reply. */
+#desk-app #room-workspace.reading #transcript .message-model {border:0;background:none;color:var(--muted);font-size:13px;font-weight:400;padding:0 5px}
+#desk-app #room-workspace.reading #transcript .author-icon {width:23px;height:23px}
+#desk-app #room-workspace.reading #transcript .message time {font-size:12.5px;color:var(--muted)}
+#desk-app #room-workspace.reading #transcript .message :is(.message-handoff-bar,.chat-message-actions) button {color:var(--muted);padding:4px 6px;font-size:12px}
+#desk-app #room-workspace.reading #transcript .message :is(.message-handoff-bar,.chat-message-actions) button:hover {color:var(--ink);background:var(--od-hover)}
+#desk-app #room-workspace.reading #transcript .message :is(.message-handoff-bar,.chat-message-actions) {line-height:1.5}
+#desk-app #room-workspace.reading #composer #prompt {min-height:48px;font-size:16px;line-height:1.65;padding:2px 3px}
+#desk-app #room-workspace.reading :is(#run-log,#team-insights,#team-cost) {
+  background:none;border:0;border-radius:0;padding:4px 0;margin:0;box-shadow:none;color:var(--muted);overflow-wrap:anywhere;line-height:1.65;
+}
+#desk-app #room-workspace.reading :is(#run-log,#team-insights)>summary {cursor:pointer;font-size:12px;font-weight:440;color:var(--muted)}
+#desk-app #room-workspace.reading :is(#run-log,#team-insights)>summary:hover {color:var(--ink)}
+#desk-app #room-workspace.reading #task-progress {
+  margin:4px 0 8px;padding:11px 14px;background:var(--od-card-subtle);border:0;border-radius:14px;box-shadow:none;gap:9px;
+}
+#desk-app #room-workspace.reading #task-progress:is([data-status=running],[data-status=queued]) {background:none;margin:0;padding:5px 3px}
+#desk-app #room-workspace.reading #task-progress :is(p,strong) {font-size:13px;line-height:1.55}
+#desk-app #room-workspace #task-progress :is(button,select),#desk-app #room-workspace #taskActions button {background:none;border:0;box-shadow:none;border-radius:8px}
+#desk-app #room-workspace #task-progress :is(button,select):hover,#desk-app #room-workspace #taskActions button:hover {background:var(--od-hover)}
+#desk-app #room-workspace #task-progress :is(#retry-in-place,#focus-follow-up,#self-retry) {color:var(--hub-blue)}
+#desk-app #room-workspace.reading #taskActions {margin:0 0 4px}
+#desk-app #room-workspace.reading #taskActions button {font-size:13px;padding:6px 10px}
+#desk-app #room-workspace.reading #taskActions #another {margin-left:auto}
+#desk-app #room-workspace.reading:has(#modules [data-timer]) #task-progress[data-status=running]:not([data-pausing])>div:first-child {
+  position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;
+}
+#desk-app #room-workspace.reading:has(#modules [data-timer]) #task-progress[data-status=running]:not([data-pausing]) #task-progress-title::before {
+  animation:none
+}
+#desk-app #room-workspace.reading:has(#modules [data-timer]) #task-progress[data-status=running]:not([data-pausing]) {float:right;width:auto;padding:0}
+#desk-app #room-workspace.reading:has(#modules [data-timer]) #taskActions #another {display:none}
+#desk-app #room-workspace #module-activity {margin:30px 2px 12px;color:var(--ink);font-variant-numeric:tabular-nums}
+#desk-app #module-activity>header {display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0 0 9px;padding:0}
+#desk-app #module-overview {margin:0;padding:0;font-size:15px;font-weight:600;line-height:1.55;letter-spacing:0}
+#desk-app #module-activity :is(button,a) {background:none;border:0;box-shadow:none;border-radius:8px;color:var(--muted);font-size:12px;cursor:pointer;padding:6px 7px}
+#desk-app #module-activity :is(button,a):is(:hover,:focus-visible,[aria-pressed=true]) {background:var(--od-hover);color:var(--ink)}
+#desk-app #module-activity #replay-controls {display:flex;align-items:center;margin:7px 0 4px;gap:12px;font-size:12px;color:var(--muted)}
+#desk-app #module-activity #replay-controls[hidden] {display:none}
+#desk-app #module-activity #replay-offset {width:0;flex:1;min-width:0;accent-color:var(--hub-blue);cursor:pointer;padding:0;box-shadow:none}
+#desk-app #module-activity #replay-note {font-size:12px;color:var(--muted);margin:5px 0}
+#desk-app #module-activity #modules {display:block;margin:0}
+#desk-app #modules>[data-member] {
+  position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;grid-template-rows:auto auto;
+  gap:4px 12px;border-radius:0;margin:0;padding:13px 0 16px;border:0;box-shadow:none;background:none;
+}
+#desk-app #modules>[data-member]:not(:last-child)::after {
+  content:"";position:absolute;top:50px;bottom:-6px;left:15px;border-left:1px solid var(--od-border-strong);
+}
+#desk-app #modules strong {font-size:15px;font-weight:570;display:inline;line-height:1.5}
+#desk-app #modules strong::before {display:none}
+#desk-app #modules .member-head {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 11px;grid-column:2;min-width:0}
+#desk-app #modules .member-mark {grid-row:1/3;position:relative;display:flex;align-items:center;justify-content:center;width:31px;height:31px}
+#desk-app #modules .member-mark img {display:block;width:26px;height:26px;object-fit:contain}
+#desk-app #modules [data-member=codex] img {background:#191b21;border-radius:50%;padding:4px}
+#desk-app #modules [data-state=running] .member-mark::after {
+  content:"";width:7px;height:7px;border:2px solid var(--od-card);border-radius:50%;position:absolute;right:0;bottom:0;background:var(--od-ring-good)
+}
+#desk-app #modules .member-body {grid-column:2;grid-row:2;display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;line-height:1.65;min-width:0}
+#desk-app #modules .member-tools {display:flex;gap:6px;grid-row:1;grid-column:3;align-items:center}
+#desk-app #modules .member-title {color:var(--muted);font-size:13px}
+#desk-app #modules .member-action {font-size:15px;color:var(--ink)}
+#desk-app #modules [data-state=done] .member-action {color:var(--hub-green)}
+#desk-app #modules .member-tools a {display:flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;text-decoration:none}
+#desk-app #room-workspace .thread-evidence {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 22px;padding:2px 0 10px}
+#desk-app #room-workspace .thread-evidence:not(:has(details:not([hidden]))) {display:none}
+#desk-app #room-workspace .thread-evidence:has(details[open]) {display:block}
+#desk-app #room-workspace .thread-evidence :is(#execution,#job-line) {margin:7px 0}
+#desk-app #room-workspace .thread-evidence #team-cost {padding-top:8px}
+#desk-app #room-workspace.reading #transcript .message .markdown :is(p,li) {font-size:inherit;line-height:1.7}
+#desk-app #room-workspace.reading #transcript .message.user {max-width:min(87%,738px)}
+#desk-app #room-workspace.reading #transcript .message.user>.chat-message-actions {top:calc(100% - 1px);padding-top:3px;margin:0}
+#desk-app #room-workspace.reading #transcript .message.user .chat-message-actions button {white-space:nowrap}
+#desk-app #room-workspace .sidebar #shelf-name {font-weight:500}
+#desk-app #room-workspace .sidebar #history h3 {font-size:11.5px;font-weight:400}
+#desk-app #room-workspace .content .compose-meta {font-size:12px}
+#desk-app #room-workspace .content .compose-meta #thread-model {color:var(--muted)}
+#desk-app #room-workspace #module-activity #modules .member-time {font-family:var(--desk-sans)}
+#desk-app #modules .member-time {font-size:13px;color:var(--muted)}
+#desk-app #modules .member-paths {font:12px/1.6 "Cascadia Mono",Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+#desk-app #modules .member-receipt {font-size:12px;line-height:1.6}
+#desk-app #modules .module-error {color:var(--chat-danger);font-size:13px}
+@media(max-width:1000px){
+  #desk-app #room-workspace #chat-meta {overflow:hidden;text-overflow:ellipsis;max-width:110px}
+}
+@media(max-width:680px){
+  #desk-app #room-workspace #chat-meta {position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+}
+@container(max-width:600px){
+  #desk-app #room-workspace.reading #transcript {gap:27px;margin-top:24px}
+  #desk-app #room-workspace.reading #transcript .message.user {max-width:92%;padding:10px 14px}
+  #desk-app #room-workspace.reading #transcript .message .markdown {font-size:15px}
+  #desk-app #modules>[data-member] {column-gap:9px}
+  #desk-app #modules .member-body {grid-column:2/4;gap:3px 9px}
+  #desk-app #modules .member-head {flex-direction:column;gap:1px}
+  #desk-app #modules .member-title {font-size:12px}
+  #desk-app #modules .member-tools {gap:3px}
+  #desk-app #room-workspace.reading #composer #prompt {min-height:39px}
+}
+
+#desk-app #inspector-prefs:empty,#desk-app.compact #inspector-prefs {display:none}
+#desk-app #room-workspace #inspector-prefs .prefs {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:6px}
+#desk-app #room-workspace #inspector-prefs .prefs .switch {font-size:13px}
+/* Usage is a page of the desktop shell, not a second app window. */
+#desk-app #usage-workspace {container:meter/inline-size;background:var(--u-bg);color:var(--u-text);font-family:inherit;font-variant-numeric:tabular-nums;scrollbar-width:thin}
+#desk-app #usage-workspace[data-usage-theme=light] {
+ --u-bg:#fff;--u-surface:#fff;--u-surface-inset:#f4f6f9;--u-surface-hover:#eff2f9;--u-surface-2:#f6f7fb;
+ --u-text:#161e31;--u-text-2:#505e75;--u-text-3:#626e83;--u-border:#e4e8ef;--u-border-strong:#cdd4de;
+ --u-copper:#365dca;--u-copper-bright:#097b78;--u-copper-soft:#eef3ff;--u-copper-border:#c3d3ff;
+ --u-tok-fresh:#3451b2;--u-tok-cache-read:#6590ec;--u-tok-cache-write:#aa85cd;--u-tok-output:#2fa99c;
+ --u-src-codex:#4163ba;--u-src-agy:#8e71d4;--u-src-workbuddy:#118d82;
+}
+#desk-app #usage-workspace[data-usage-theme=dark] {
+ --u-bg:#141923;--u-surface:#1b2230;--u-surface-inset:#202938;--u-surface-hover:#283347;--u-surface-2:#232c3c;
+ --u-text:#f4f6ff;--u-text-2:#c2cbe0;--u-text-3:#aebad0;--u-border:#313a4c;--u-border-strong:#465169;
+ --u-copper:#98b5ff;--u-copper-bright:#62d8c5;--u-copper-soft:#243353;--u-copper-border:#425687;
+ --u-tok-fresh:#8ea7ff;--u-tok-cache-read:#4772d2;--u-tok-cache-write:#be9ce5;--u-tok-output:#50c4b8
+}
+#desk-app #usage-workspace .usage-shell {display:flex;flex-direction:column;gap:18px;max-width:1580px;margin:auto;padding:12px clamp(16px,2.8cqw,52px) 42px}
+#desk-app #usage-workspace .usage-shell>* {min-width:0}
+#desk-app #usage-workspace [hidden] {display:none!important}
+#desk-app #usage-workspace .usage-hero {
+ color:#fff;position:relative;isolation:isolate;padding:24px 26px 25px;border-radius:21px;
+ background:linear-gradient(112deg,#172f60 1%,#284899 42%,#2c51a3 65%,#105d74 100%);
+}
+#desk-app #usage-workspace .usage-hero::before {
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 64% 130% at 79% 0%,#82a1ff19,transparent),linear-gradient(174deg,transparent 34%,#0c2c5420);
+}
+#desk-app #usage-workspace .meter-heading,#desk-app #usage-workspace .meter-heading-copy {display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+#desk-app #usage-workspace .meter-heading {margin:0 0 18px;padding:0;border:0;justify-content:space-between;background:none}
+#desk-app #usage-workspace .meter-heading-copy h1 {color:white;letter-spacing:-.03em;font-size:24px;font-weight:640;line-height:1.4;margin:0}
+#desk-app #usage-workspace #meter-freshness {color:#e4edff;font-size:12px}
+#desk-app #usage-workspace .usage-actions {display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:0;margin:0;border:0;background:none}
+#desk-app #usage-workspace .usage-actions button {box-shadow:none;width:auto;min-width:32px;height:33px;border:0;border-radius:9px;padding:6px 9px;background:#ffffff14;color:white;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+#desk-app #usage-workspace .usage-actions button.usage-refresh-btn {width:44px;min-width:44px;height:44px;padding:0}
+#desk-app #usage-workspace .usage-actions button:enabled:hover {background:#ffffff2b}
+#desk-app #usage-workspace .usage-actions button:disabled {opacity:.62}
+#desk-app #usage-workspace .usage-hero button:focus-visible {outline:2px solid #fff;outline-offset:3px}
+#desk-app #usage-workspace #quota-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0}
+#desk-app #usage-workspace #quota-grid .quota-box {
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;gap:0;
+ color:#fff;border:1px solid #ffffff33;background:linear-gradient(110deg,#ffffff1c,#ffffff12);
+ padding:15px 18px 14px;min-width:0;border-radius:15px;box-shadow:none;white-space:normal;line-height:1.5;
+ transition:background-color .16s,border-color .16s;
+}
+#desk-app #usage-workspace #quota-grid .quota-box:hover {background-color:#ffffff0a;border-color:#ffffff80}
+#desk-app #usage-workspace #quota-grid [aria-pressed=true] {border-color:#e5f5ff;background-color:#ffffff10}
+#desk-app #usage-workspace .meter-title {width:100%;display:flex;align-items:center;gap:8px;min-width:0}
+#desk-app #usage-workspace .meter-title b {font-size:15px;font-weight:560;color:white}
+#desk-app #usage-workspace .meter-icon {width:24px;height:24px;background:white;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;flex:none}
+#desk-app #usage-workspace .meter-icon img {object-fit:contain;width:19px;height:19px}
+#desk-app #usage-workspace [data-meter=codex] .meter-icon img {filter:brightness(0)}
+#desk-app #usage-workspace .meter-day {margin-left:auto;font-size:12px;color:#eef4ff}
+#desk-app #usage-workspace #quota-grid .quota-box .meter-amount {display:block;margin:9px 0;font:610 clamp(20px,2.05cqw,29px)/1.25 "Segoe UI Variable","Segoe UI","Microsoft YaHei UI",sans-serif;color:white;letter-spacing:-.02em;overflow-wrap:anywhere}
+#desk-app #usage-workspace .meter-windows {display:flex;flex-direction:column;align-items:stretch;gap:5px;color:#f1f6ff;font-size:12px;min-width:0}
+#desk-app #usage-workspace .meter-window {display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;justify-content:flex-start;color:inherit}
+#desk-app #usage-workspace .meter-window b {color:white;font-size:12px;font-weight:620}
+#desk-app #usage-workspace .meter-reset {margin-left:auto;text-align:right}
+#desk-app #usage-workspace .meter-credit {font-size:14px;color:white;font-weight:530}
+#desk-app #usage-workspace .meter-missing {color:inherit}
+#desk-app #usage-workspace .usage-topbar {border:0;padding:0;gap:9px 10px;display:flex;justify-content:space-between;align-items:center;background:none;box-shadow:none;flex-wrap:wrap;min-height:38px}
+#desk-app #usage-workspace .usage-topbar-left,#desk-app #usage-workspace .usage-topbar-right {display:flex;flex-wrap:wrap;gap:9px;align-items:center;min-width:0;margin:0;flex:0 1 auto}
+#desk-app #usage-workspace :is(.usage-view-tabs,.usage-source-group,.usage-metric-switch,.usage-date-range) {display:inline-flex;align-items:center;gap:2px;padding:3px;min-width:0;background:var(--u-surface-inset);border:0;border-radius:10px;box-shadow:none;flex-wrap:wrap}
+#desk-app #usage-workspace .usage-view-tabs {padding:0;background:none;gap:3px}
+#desk-app #usage-workspace :is(.usage-tab,.usage-seg,.usage-pill,:where(#meter-more)) {color:var(--u-text-2);background:none;border:0;box-shadow:none;border-radius:8px;font-size:13px;font-weight:450;min-height:30px;height:auto;padding:6px 11px;line-height:1.4;white-space:nowrap}
+#desk-app #usage-workspace .usage-tab {font-size:14px;padding:7px 13px}
+#desk-app #usage-workspace :is(.usage-tab,.usage-seg,.usage-pill,:where(#meter-more)):hover {background:var(--u-surface-hover);color:var(--u-text)}
+#desk-app #usage-workspace :is(.usage-seg,.usage-pill).is-active {background:var(--u-surface);color:var(--u-copper);font-weight:580;box-shadow:0 1px 5px #0c204417}
+#desk-app #usage-workspace .usage-tab.is-active {font-weight:610;background:var(--u-copper-soft);color:var(--u-copper)}
+#desk-app #usage-workspace .usage-topbar-right :is(.origin,select,#meter-more) {display:inline-flex;gap:6px;align-items:center;max-width:144px;padding:6px 10px;height:35px;font-size:13px;line-height:1.5;border:1px solid var(--u-border);border-radius:9px;background:var(--u-surface);color:var(--u-text);box-shadow:none}
+#desk-app #usage-workspace #meter-more[aria-expanded=true] {color:var(--u-copper);background:var(--u-copper-soft)}
+#desk-app #usage-workspace #meter-filters {display:flex;gap:10px 16px;flex-wrap:wrap;background:var(--u-surface-2);padding:12px 14px;border-radius:12px}
+#desk-app #usage-workspace #meter-filters :is(label,select,button,input) {font-size:13px;color:var(--u-text);max-width:100%;min-width:0}
+#desk-app #usage-workspace #meter-filters :is(input,select,[data-filter-reset]) {border:1px solid var(--u-border);background:var(--u-surface);border-radius:8px;height:33px;box-shadow:none}
+#desk-app #usage-workspace #meter-filters label {white-space:nowrap}
+#desk-app #usage-workspace #meter-filters .usage-date-range {padding:0}
+#desk-app #usage-workspace #meter-filters [data-filter-reset] {color:var(--u-copper)}
+
+#desk-app #usage-workspace .usage-stage,#desk-app #usage-workspace .usage-content {display:flex;flex-direction:column;gap:20px;min-width:0;width:100%;padding:0;background:transparent}
+#desk-app #usage-workspace .usage-kpi-grid {gap:0;border-block:1px solid var(--u-border);padding:14px 0;background:none;grid-template-columns:repeat(4,minmax(0,1fr))}
+#desk-app #usage-workspace .usage-kpi-grid .usage-kpi-card {
+ display:flex;flex-direction:column;justify-content:flex-start;min-width:0;min-height:0;gap:5px;
+ background:none;color:var(--u-text);padding:4px 22px;border:0;border-left:1px solid var(--u-border);box-shadow:none;border-radius:0
+}
+#desk-app #usage-workspace .usage-kpi-grid .usage-kpi-card:first-child {border:0;padding-left:4px}
+#desk-app #usage-workspace .usage-kpi-grid .usage-kpi-card::before,#desk-app #usage-workspace .usage-kpi-grid .usage-kpi-card::after {display:none}
+#desk-app #usage-workspace .usage-kpi-card .usage-kpi-head {display:flex;justify-content:flex-start;align-items:baseline;gap:10px;flex-wrap:wrap;line-height:1.45}
+#desk-app #usage-workspace .usage-kpi-grid :is(.usage-kpi-label,.usage-kpi-tag,.usage-kpi-sub) {line-height:1.55;font-size:12px;font-weight:440;color:var(--u-text-2);border:0;background:none;box-shadow:none;padding:0;margin:0;white-space:normal}
+#desk-app #usage-workspace .usage-kpi-grid .usage-kpi-label {font-weight:550;font-size:13px;color:var(--u-text)}
+#desk-app #usage-workspace .usage-kpi-grid :is([data-kpi-token-tag],[data-kpi-cost-tag]) {color:var(--u-copper)}
+#desk-app #usage-workspace .usage-kpi-grid .usage-kpi-value {color:var(--u-text);font:620 clamp(21px,2.2cqw,28px)/1.3 "Segoe UI Variable","Segoe UI","Microsoft YaHei UI",sans-serif;letter-spacing:-.025em;padding:0;margin:0;white-space:normal;overflow-wrap:anywhere}
+#desk-app #usage-workspace .usage-kpi-grid .usage-kpi-interactive:hover {background:var(--u-surface-hover);transform:none}
+#desk-app #usage-workspace .usage-visual-grid {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(292px,1fr);gap:18px;align-items:stretch}
+#desk-app #usage-workspace :is(.usage-panel,#meter-attribution) {padding:18px 21px;min-width:0;background:var(--u-surface);border:1px solid var(--u-border);border-radius:16px;color:var(--u-text);box-shadow:none}
+#desk-app #usage-workspace :is(.usage-panel-title,#meter-attribution h2,[data-table-title]) {display:block;font-family:inherit;font-size:16px;line-height:1.45;font-weight:620;color:var(--u-text);margin:0;letter-spacing:-.01em}
+#desk-app #usage-workspace :is(.usage-panel-head,.usage-table-toolbar,.usage-panel-title-wrap) {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;background:none;color:var(--u-text);min-width:0}
+#desk-app #usage-workspace .usage-panel-meta {color:var(--u-text-2);font:12px/1.5 "Segoe UI",sans-serif}
+#desk-app #usage-workspace .usage-canvas-wrap {min-height:210px;height:234px}
+#desk-app #usage-workspace .usage-breakdown-body {gap:12px}
+#desk-app #usage-workspace :is(.usage-legend-label,.usage-legend-val,.usage-rank-label,.usage-subhead-label) {font-family:inherit;font-size:12px;color:var(--u-text)}
+#desk-app #usage-workspace .usage-table-panel {padding:0}
+#desk-app #usage-workspace #meter-attribution {display:grid;gap:12px}
+#desk-app #usage-workspace .meter-split-label {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#desk-app #usage-workspace #meter-attribution button {font-size:13px;color:var(--u-copper);box-shadow:none;background:none;padding:4px 8px;border:0;border-radius:9px}
+#desk-app #usage-workspace #meter-groups {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#desk-app #usage-workspace #meter-groups button {padding:8px 10px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;color:var(--u-text-2);overflow-wrap:anywhere;line-height:1.55}
+#desk-app #usage-workspace #meter-attribution button:is(:hover:not(:disabled),[aria-pressed=true]) {background:var(--u-copper-soft);color:var(--u-copper)}
+#desk-app #usage-workspace #meter-groups button b {color:var(--u-text);font-size:15px;font-weight:600}
+#desk-app #usage-workspace #meter-groups button:disabled {opacity:1;color:var(--u-text-3)}
+#desk-app #usage-workspace #meter-groups button small {font-size:12px}
+#desk-app #usage-workspace :is(#meter-attribution p,#pricing-status,.official-help) {font-size:12px;line-height:1.7;color:var(--u-text-2);margin:0;padding:0;overflow-wrap:anywhere;white-space:normal}
+#desk-app #usage-workspace .meter-footnotes {display:flex;flex-direction:column;gap:5px}
+#desk-app #usage-workspace .official-help a {color:var(--u-copper)}
+@container meter (max-width:1110px){
+ #desk-app #usage-workspace .usage-hero {padding:19px 20px}
+ #desk-app #usage-workspace #quota-grid {gap:9px}
+ #desk-app #usage-workspace #quota-grid .quota-box {padding:14px}
+ #desk-app #usage-workspace .meter-window {font-size:12px}
+ #desk-app #usage-workspace .usage-visual-grid {grid-template-columns:minmax(0,1.6fr) minmax(282px,1fr)}
+ #desk-app #usage-workspace .usage-kpi-grid .usage-kpi-card {padding-inline:14px}
+ #desk-app #usage-workspace .usage-topbar-right {flex-wrap:wrap;gap:7px}
+ #desk-app #usage-workspace :is(.usage-tab,.usage-seg,.usage-pill,:where(#meter-more)) {padding-inline:8px}
+ #desk-app #usage-workspace #meter-groups {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container meter (max-width:850px){
+ #desk-app #usage-workspace .usage-visual-grid {grid-template-columns:1fr}
+ #desk-app #usage-workspace .usage-hero {padding:16px}
+ #desk-app #usage-workspace .meter-window .meter-reset {width:100%;text-align:left}
+ #desk-app #usage-workspace #quota-grid .quota-box {padding:10px}
+ #desk-app #usage-workspace .meter-title {flex-wrap:wrap;gap:5px}
+ #desk-app #usage-workspace .meter-title b {font-size:14px}
+ #desk-app #usage-workspace .meter-day {margin-left:0}
+ #desk-app #usage-workspace .usage-kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+ #desk-app #usage-workspace .usage-kpi-grid .usage-kpi-card:nth-child(3) {border:0;padding-left:4px}
+ #desk-app #usage-workspace :is(.usage-panel,#meter-attribution) {padding:15px}
+ #desk-app #usage-workspace .usage-table-panel {padding:0}
+}
+@container meter (max-width:685px){
+ #desk-app #usage-workspace .usage-shell {padding:8px 13px 28px;gap:14px}
+ #desk-app #usage-workspace .meter-heading {gap:6px;margin-bottom:11px}
+ #desk-app #usage-workspace .meter-heading-copy {gap:3px 10px}
+ #desk-app #usage-workspace .meter-heading-copy h1 {font-size:20px}
+ #desk-app #usage-workspace #quota-grid {grid-template-columns:1fr;gap:8px}
+ #desk-app #usage-workspace .usage-hero {padding:14px;border-radius:17px}
+ #desk-app #usage-workspace .usage-actions button {padding:5px 8px}
+ #desk-app #usage-workspace #quota-grid .quota-box {border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 7px;align-items:center}
+ #desk-app #usage-workspace #quota-grid .quota-box .meter-amount {font-size:16px;text-align:right;margin:0}
+ #desk-app #usage-workspace .meter-title b {font-size:13px}
+ #desk-app #usage-workspace .meter-title .meter-day {position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ #desk-app #usage-workspace .meter-windows {grid-column:1/-1;gap:2px}
+ #desk-app #usage-workspace .meter-window .meter-reset {width:auto;text-align:right}
+ #desk-app #usage-workspace #meter-groups {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #desk-app #usage-workspace .usage-topbar-right {max-width:100%}
+ #desk-app #usage-workspace #meter-filters {padding:10px;gap:8px}
+ #desk-app #usage-workspace #meter-filters label:not(.usage-sr-only) {width:100%}
+ #desk-app #usage-workspace #meter-filters :is(select,.usage-date-range) {flex:1 1 auto;max-width:100%}
+ #desk-app #usage-workspace .usage-kpi-card .usage-kpi-head {gap:3px 6px}
+ #desk-app #usage-workspace .usage-kpi-grid .usage-kpi-card {padding-inline:10px}
+ #desk-app #usage-workspace .usage-kpi-grid .usage-kpi-value {font-size:19px}
+ #desk-app #usage-workspace .usage-actions .usage-btn-label {display:inline}
+ #desk-app #usage-workspace .usage-content {gap:14px}
+ #desk-app #usage-workspace .usage-table-panel {overflow:hidden}
+ #desk-app #usage-workspace .usage-table-toolbar {padding:14px}
+}
+@container meter (max-width:380px){
+ #desk-app #usage-workspace .usage-shell {padding-inline:9px}
+ #desk-app #usage-workspace #quota-grid .quota-box .meter-amount {font-size:14px}
+ #desk-app #usage-workspace .meter-window .meter-reset {text-align:left;margin:0}
+ #desk-app #usage-workspace .usage-topbar-right :is(.origin,select,#meter-more) {max-width:115px;padding:5px 6px;font-size:12px}
+ #desk-app #usage-workspace .usage-source-group {gap:1px;padding:2px}
+ #desk-app #usage-workspace .usage-source-group .usage-seg {padding-inline:6px;font-size:12px}
+ #desk-app #usage-workspace .usage-legend-list {grid-template-columns:minmax(0,1fr)}
+}
+#desk-app #usage-workspace .usage-panel::after {content:none}
+
+#desk-app #usage-workspace .usage-rank-fill.is-workbuddy {background:var(--u-src-workbuddy,#16a38b)}
+#desk-app #usage-workspace[data-usage-theme=dark] {--u-src-codex:#7e9af0;--u-src-agy:#b493f9;--u-src-workbuddy:#4bb5a2}
+#desk-app #usage-workspace .usage-legend-list {gap:10px 15px}
+#desk-app #usage-workspace #meter-filters .usage-sr-only {width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden}
+#desk-app #usage-workspace #meter-filters .usage-date-range {position:relative}
+#desk-app #usage-workspace .usage-hero .usage-actions button {max-width:none;flex:none}
+#desk-app #usage-workspace .meter-windows,#desk-app #usage-workspace .meter-day {color:#fff}
+#desk-app #usage-workspace .meter-title b {font-family:"Segoe UI Variable","Segoe UI",sans-serif}
+#desk-app #usage-workspace .meter-window {line-height:1.56}
+#desk-app #room-workspace {--desk-ribbon:linear-gradient(102deg,#5e83d0,#8468d5 54%,#1ca69d)}
+#desk-app #home-art {width:142px;opacity:1}
+#desk-app #room-workspace :is([data-member=codex],#task-progress[data-agent=codex]) {--member-color:#506fba;--member-soft:#a1c6f8}
+#desk-app #room-workspace :is([data-member=antigravity],#task-progress[data-agent=antigravity]) {--member-color:#8063d3;--member-soft:#9c9df2}
+#desk-app #room-workspace :is([data-member=workbuddy],#task-progress[data-agent=workbuddy]) {--member-color:#168c80;--member-soft:#58c5c5}
+#desk-app #modules [data-state=running] .member-mark::after {
+  width:9px;height:9px;right:-2px;bottom:-1px;background:var(--member-color);box-shadow:0 0 0 2px var(--od-card)
+}
+#desk-app #modules>[data-member]:not(:last-child)::after {
+  border:0;width:2px;left:14.5px;top:52px;bottom:-3px;border-radius:4px;
+  background:color-mix(in srgb,var(--member-soft) 44%,var(--od-border));
+}
+#desk-app #modules .member-tools .member-time {letter-spacing:.025em}
+#desk-app #modules [data-state=running] .member-tools .member-time {color:color-mix(in srgb,var(--member-color) 67%,var(--ink))}
+#desk-app #room-workspace #module-activity #replay-offset {height:18px;appearance:none;border:none;box-shadow:none;background:none;cursor:pointer}
+#desk-app #replay-offset::-webkit-slider-runnable-track {height:5px;border-radius:5px;background:var(--desk-ribbon)}
+#desk-app #replay-offset::-webkit-slider-thumb {appearance:none;border:2px solid var(--od-card);background:var(--ink);border-radius:50%;width:15px;height:15px;margin-top:-5px;box-shadow:0 1px 4px #13204444}
+#desk-app #task-progress[data-status=running] strong::before {
+ width:10px;height:10px;background:var(--member-color,#4f74d5);box-shadow:none;
+}
+#desk-app #room-workspace #flow-strip,#desk-app #app-studio .hub-stage.is-active {
+ background:linear-gradient(106deg,color-mix(in srgb,#647ce9 8%,var(--od-card)),color-mix(in srgb,#5ec2b5 5%,var(--od-card)));border:0;
+}
+#desk-app #room-workspace #flow-strip>strong::before {
+ content:"";display:inline-block;width:4px;height:1.1em;border-radius:8px;vertical-align:-.13em;margin-right:10px;background:linear-gradient(#5078d7,#8874e5)
+}
+@media(max-height:780px),(max-width:720px){
+ #desk-app #home-art {width:92px}
+}
+
+#desk-app #room-workspace #live-reply {padding:5px 1px 15px;line-height:1.75;min-width:0}
+#desk-app #room-workspace #live-sender {display:flex;gap:9px;align-items:center;font-size:14px}
+#desk-app #live-avatar {width:24px;height:24px;object-fit:contain}
+#desk-app #live-reply[data-agent=codex] img {padding:3px;background:#191b21;border-radius:50%}
+#desk-app #live-phase {font-size:13px;color:var(--muted);min-width:6em}
+#desk-app #live-reply-text {margin-top:11px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+#desk-app #room-workspace #live-reply #task-progress {padding:9px 0 0;gap:8px}
+#desk-app #room-workspace #live-reply #task-progress>div:first-child {display:flex;align-items:center;gap:8px}
+#desk-app #room-workspace #live-reply #task-progress-title {display:inline-flex;flex:none;width:22px;overflow:hidden;font-size:0;height:14px;gap:0;padding-left:5px}
+#desk-app #room-workspace #live-reply #task-progress-detail {margin:0;font-size:13px}
+#desk-app #live-reply-text:not([hidden]) .stream-paragraph:last-child::after {content:"";display:inline-block;position:absolute;margin-top:.34em;width:3px;height:1em;vertical-align:-.1em;margin-left:4px;border-radius:3px;background:#6875d4}
+@media(prefers-reduced-motion:no-preference){
+ #desk-app #live-reply-text:not([hidden]) .stream-paragraph:last-child::after {animation:desk-caret 1.85s ease-in-out infinite}
+ @keyframes desk-caret {50%{opacity:.3}}
+}
+
+/* Surfaces use one local text stack. Never fetch a remote font. */
+#desk-app {
+  --desk-sans:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI","Noto Sans SC","Source Han Sans SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --desk-code:"Cascadia Code","Cascadia Mono","Consolas","Noto Sans Mono CJK SC","Microsoft YaHei UI",monospace;
+  --font-sans:var(--desk-sans);--font-mono:var(--desk-code);
+}
+#desk-app #usage-workspace {--u-font-sans:var(--desk-sans);--u-font-mono:var(--desk-code)}
+#desk-app :is(button,input,select,textarea,dialog,.desk-nav,.sidebar,#transcript,.markdown,#modules,#app-studio,#task-progress) {font-family:var(--desk-sans)}
+#desk-app :is(code,kbd,pre,.code-lang,.markdown code,.event pre,.draft) {font-family:var(--desk-code);font-variant-ligatures:none}
+#desk-app :is(.markdown pre,.event pre) {font-size:14px;line-height:1.6;tab-size:2}
+#desk-app :is(.member-time,#task-progress-detail,#chat-meta,#live-phase,#prompt-count,#replay-clock,#replay-end,time) {font-variant-numeric:tabular-nums}
+#desk-app :is(.markdown,.member-head,#live-name,.message.user) strong {font-weight:610}
+#desk-app #room-workspace.reading #transcript .message {animation:none}
+#desk-app #room-workspace #composer #prompt {height:auto;field-sizing:content;line-height:1.7;max-height:22vh}
+#desk-app #room-workspace #composer #prompt::placeholder {font-size:15px}
+#desk-app #room-workspace #live-reply {line-height:1.7}
+#desk-app #room-workspace #live-reply-text {font-size:16px;line-height:1.7}
+#desk-app #room-workspace #live-sender {min-height:26px}
+#desk-app #live-phase {line-height:1.6;font-weight:420}
+#desk-app #modules [data-member][data-activity=permission] .member-action,
+#desk-app #live-reply[data-activity=permission] #live-phase {color:var(--od-ring-warn,var(--ink))}
+#desk-app #modules [data-activity=permission] .member-mark::after {background:#cc8535}
+#desk-app #modules :is([data-activity=waiting],[data-activity=pausing]) .member-mark::after {background:var(--muted)}
+#desk-app #modules :is([data-activity=ready],[data-activity=saved],[data-activity=done],[data-activity=blocked]) .member-mark::after {
+  content:"";width:9px;height:9px;border-radius:50%;position:absolute;right:0;bottom:0;
+  background:var(--member-color);box-shadow:0 0 0 2px var(--od-card);
+}
+#desk-app #modules [data-activity=done] .member-mark::after {background:var(--od-ring-good)}
+#desk-app #modules [data-activity=blocked] .member-mark::after {background:var(--od-ring-bad,#c34658)}
+#desk-app #modules [data-activity=ready] .member-action {color:color-mix(in srgb,var(--member-color) 66%,var(--ink))}
+#desk-app #modules :is([data-activity=written],[data-activity=receipt],[data-activity=ready]):not(:last-child)::after {
+  background:color-mix(in srgb,var(--member-color) 48%,var(--od-border))
+}
+#desk-app #modules [data-activity=stream] .member-action {font-variant-numeric:tabular-nums}
+#desk-app #modules [data-activity=blocked] .member-action {font-weight:550}
+#desk-app #live-reply:is([data-activity=paused],[data-activity=permission]) :is(#task-progress-title,#live-reply-text)::after,
+#desk-app #live-reply:is([data-activity=paused],[data-activity=permission]) #task-progress-title::before {animation:none}
+#desk-app #live-reply[data-activity=reply] #task-progress-title::before {animation:none;box-shadow:none;width:6px;height:6px;opacity:.6}
+@media(prefers-reduced-motion:no-preference) {
+  #desk-app :is(.studio-links button,#access-button,.hub-tabs button,.member-tools a,#model-summary,.chat-message-actions button,#roster button,#meter-more) {
+    transition:color .12s ease,background-color .14s ease
+  }
+  #desk-app #composer :is(#access-button,#roster button,#model-summary):active {transform:none}
+}
+html[data-motion-paused] #desk-app * {animation-play-state:paused!important}
+html[data-motion-paused] #desk-app *::before,html[data-motion-paused] #desk-app *::after {animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce) {
+  #desk-app *,#desk-app *::before,#desk-app *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* The visible state is painted by the row. Do not animate hidden metadata. */
+#desk-app #room-workspace #history .chat-select small::before {animation:none;box-shadow:none}
+#desk-app #room-workspace #history .chat-select::after {box-shadow:none}
+#desk-app #room-workspace #module-activity #replay-controls:not([hidden])+#modules .member-mark::after {animation:none}
+
+/* Use the same geometry for a public draft and the message that replaces it. */
+#desk-app #room-workspace.reading {--reply-size:16px;--reply-gap:32px}
+#desk-app #room-workspace.reading #thread-scroll {overflow-anchor:none}
+#desk-app #room-workspace.reading .compose-meta {min-height:25px;align-items:center}
+#desk-app #room-workspace #composer .compose-box {transition:border-color .15s ease}
+#desk-app #room-workspace.reading #transcript+#live-reply {padding-top:calc(var(--reply-gap) - 18px)}
+#desk-app #room-workspace.reading #live-reply {padding:0 2px 18px}
+#desk-app #room-workspace.reading #live-reply-text {
+  margin:10px 0 0;font-size:var(--reply-size);line-height:1.7;letter-spacing:normal;white-space:normal
+}
+#desk-app #live-reply-text .stream-paragraph {display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+#desk-app #live-reply-text .stream-paragraph+.stream-paragraph,
+#desk-app #live-reply-text .stream-paragraph~.stream-paragraph {margin-top:6px}
+#desk-app #live-reply-text [hidden] {display:none!important}
+#desk-app #room-workspace.reading #transcript .message.answer {
+  display:flex;flex-wrap:wrap;align-items:center;line-height:1.7;row-gap:0;min-width:0
+}
+#desk-app #room-workspace.reading #transcript .message.answer>strong,
+#desk-app #room-workspace.reading #live-sender {
+  display:flex;align-items:center;min-height:26px;gap:9px;font-size:14px;line-height:1.6;max-width:100%;margin:0
+}
+#desk-app #room-workspace.reading #transcript .message.answer .author-icon {width:24px;height:24px;flex-shrink:0}
+#desk-app #room-workspace.reading #transcript .message.answer>time {margin:0 0 0 12px;line-height:1.6}
+#desk-app #room-workspace.reading #transcript .message.answer>.markdown {
+  flex:0 0 100%;max-width:100%;min-width:0;line-height:1.7;font-size:var(--reply-size);margin:10px 0 8px
+}
+#desk-app #room-workspace.reading #transcript .message.answer>.markdown>p {margin:6px 0;overflow-wrap:anywhere}
+#desk-app #room-workspace.reading #transcript .message.answer>.markdown>:first-child {margin-top:0}
+#desk-app #room-workspace.reading #transcript .message.answer>.markdown>:last-child {margin-bottom:0}
+#desk-app #room-workspace.reading #transcript .message.answer>:is(.message-handoff-bar,.chat-message-actions) {
+  display:flex;align-items:center;flex-wrap:wrap;min-height:31px;margin:0 5px 0 0;gap:2px
+}
+#desk-app #room-workspace.reading #live-reply #task-progress {min-height:39px;padding-top:8px;box-sizing:border-box}
+#desk-app #room-workspace.reading #live-reply #task-progress>div:first-child {min-width:0}
+#desk-app #live-phase {display:inline-flex;align-items:center;gap:9px}
+
+#desk-app #live-reply[data-agent=antigravity] {--member-color:#8063d3}
+#desk-app #live-reply[data-agent=workbuddy] {--member-color:#168c80}
+#desk-app #room-workspace.reading #transcript>#module-activity {margin:0 2px;min-width:0;align-self:stretch}
+#desk-app #module-activity>header {min-height:33px}
+#desk-app #module-activity #replay-button {line-height:1.5}
+#desk-app #modules .member-mark .member-signal {
+  display:block;position:absolute;pointer-events:none;bottom:-1px;right:-1px;width:9px;height:9px;border-radius:50%;
+  opacity:0;background:var(--member-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--member-color) 12%,transparent);z-index:1
+}
+#desk-app #modules :is([data-activity=permission],[data-activity=blocked]) .member-signal {background:#c88138}
+#desk-app #modules [data-activity=done] .member-signal {background:var(--od-ring-good)}
+#desk-app #modules [data-activity=done] .member-mark::after{
+  color:#fff;content:"✓";width:13px;height:13px;text-align:center;font:600 10px/13px "Segoe UI Symbol",sans-serif
+}
+#desk-app #modules .member-action {transition:color .16s ease}
+#desk-app #modules .member-head,#desk-app #modules .member-tools {min-height:26px}
+@media(max-width:720px){
+  #desk-app #room-workspace.reading {--reply-size:15px;--reply-gap:27px}
+  #desk-app #room-workspace.reading #live-reply {padding-bottom:21px}
+  #desk-app #room-workspace.reading #transcript .message.answer>time {font-size:12px;margin-left:7px}
+  #desk-app #modules [data-state=running] .member-body.with-paths {min-height:38px;align-content:flex-start}
+  #desk-app #modules .member-receipt {flex-basis:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+
+  #desk-app #room-workspace #live-reply #task-progress-title::before{animation:none;opacity:.72;box-shadow:none}
+}
+/* Feedback follows actual controls and public activity. The hit areas stay fixed. */
+#desk-app #shelf-glide{
+  position:absolute;z-index:-1;pointer-events:none;border-radius:9px;
+  background:color-mix(in srgb,var(--hub-blue) 6%,var(--od-canvas));
+  opacity:0;transition:opacity .13s ease;
+}
+#desk-app #shelf-glide[data-for]{opacity:1}
+#desk-app #room-workspace .sidebar {isolation:isolate}
+@media(min-width:721px){#desk-app:not(.compact) #room-workspace .sidebar {position:relative}}
+@media (prefers-reduced-motion:no-preference) {
+  #desk-app:not(.compact) #room-workspace #shelf-glide[data-for]~.studio-links button:not([aria-current]):hover,
+  #desk-app:not(.compact) #room-workspace #shelf-glide[data-for]~#history .chat-select[aria-current=false]:hover,
+  #desk-app:not(.compact) #room-workspace #shelf-glide[data-for]~:is(.find-box:not(:focus-within),.new):hover {background:transparent}
+  #desk-app #room-workspace .sidebar #history .chat-select[aria-current=true]{background:color-mix(in srgb,var(--hub-blue) 11%,var(--od-canvas))}
+  #desk-app :is(.studio-links button,#roster button,#model-config>summary,#access-button,.quick-modes button,.composer-footer button,.desk-controls button,.chat-message-actions button) :is(svg,img) {
+    transition:translate .16s ease,scale .16s ease,opacity .13s ease
+  }
+  #desk-app :is(.studio-links button,#roster button,#model-config>summary,#access-button,.quick-modes button,.composer-footer button,.desk-controls button,.chat-message-actions button):not(:disabled):hover :is(svg,img){
+    translate:0 -1px;scale:1.035
+  }
+  #desk-app :is(.studio-links button,#roster button,#model-config>summary,#access-button,.quick-modes button,.composer-footer button,.desk-controls button,.chat-message-actions button):not(:disabled):active :is(svg,img){
+    translate:0 0;scale:.93
+  }
+  #desk-app #room-workspace #composer .compose-box::after {
+    content:"";position:absolute;inset:-2px;pointer-events:none;border-radius:inherit;
+    border:2px solid color-mix(in srgb,var(--hub-blue) 10%,transparent);opacity:0;transition:opacity .2s ease
+  }
+  #desk-app #room-workspace #composer .compose-box:focus-within::after {opacity:.42}
+  #desk-app #room-workspace.file-drop-active #composer .compose-box::after{opacity:1}
+  @keyframes desk-touch-in {from{opacity:.55;translate:0 3px}to{opacity:1;translate:0 0}}
+  #desk-app #usage-workspace .usage-chart-tooltip:not([hidden]) {animation:desk-touch-in .14s ease-out}
+}
+/* Stationary edge mask, independently phased strips, no per-frame path updates. */
+#desk-app .activity-wave {
+  display:block;position:relative;overflow:hidden;pointer-events:none;flex:none;
+  opacity:0;transform:scale(.13,.08);transform-origin:left center;
+  mask-image:linear-gradient(90deg,transparent,#000 17%,#000 82%,transparent)
+}
+#desk-app #live-wave {width:98px;height:26px;margin-left:2px;align-self:center;--pace:2.65s}
+@media(max-width:355px){#desk-app #live-wave {width:80px}}
+#desk-app .activity-wave>svg {
+  display:block;position:absolute;top:0;left:0;width:200%;height:100%;max-width:none;
+  transform-origin:left center;opacity:.94;overflow:visible;--cycle:1
+}
+#desk-app .activity-wave>svg:nth-child(2) {opacity:.77;--cycle:1.34;--offset:-.81s}
+#desk-app .activity-wave>svg:nth-child(3) {opacity:.58;--cycle:.84;--offset:-1.32s}
+#desk-app #modules .member-wave {width:70px;height:23px;color:var(--member-color)}
+#desk-app #modules [data-member=codex] {--pace:2.48s;--lag:-.11s}
+#desk-app #modules [data-member=antigravity] {--pace:2.14s;--lag:-.92s}
+#desk-app #modules [data-member=workbuddy] {--pace:2.74s;--lag:-1.58s}
+#desk-app #live-reply:is([data-activity=waiting],[data-activity=tool],[data-activity=queued],[data-activity=starting]) #live-wave,
+#desk-app #replay-controls[hidden]+#modules [data-state=running]:not([data-activity=permission],[data-activity=pausing],[data-activity=retry],[data-activity=blocked]) .member-wave {opacity:1;transform:scale(1)}
+#desk-app #live-reply[data-activity=tool] #live-phase {color:var(--hub-blue)}
+#desk-app #live-reply:is([data-activity=queued],[data-activity=starting]) #live-wave {transform:scale(1,.56);opacity:.75}
+#desk-app #live-reply:is([data-activity=paused],[data-activity=permission]) #live-phase::before {
+  content:"";display:inline-block;height:.8em;width:2px;padding-right:2px;border-inline:2px solid currentColor;
+  margin:0 6px 0 1px;vertical-align:-.04em
+}
+#desk-app .member-halo{position:absolute;inset:-3px;opacity:0;pointer-events:none;border:1.5px solid var(--member-color);border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes desk-current {
+    0%   {transform:translate3d(-50%,0,0) scaleY(.76)}
+    21%  {transform:translate3d(-39.5%,0,0) scaleY(1.23)}
+    46%  {transform:translate3d(-27%,0,0) scaleY(.63)}
+    74%  {transform:translate3d(-13%,0,0) scaleY(1.07)}
+    100% {transform:translate3d(0,0,0) scaleY(.76)}
+  }
+  @keyframes desk-checked {0%{opacity:.4;transform:scale(.68)}70%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
+  #desk-app .activity-wave {transition:opacity .22s ease,transform .32s cubic-bezier(.2,.72,.24,1)}
+  #desk-app #live-reply:is([data-activity=waiting],[data-activity=tool],[data-activity=queued],[data-activity=starting],[data-activity=reply]) #live-wave>svg,
+  #desk-app #replay-controls[hidden]+#modules [data-state=running]:not([data-activity=permission],[data-activity=pausing],[data-activity=retry],[data-activity=blocked]) .member-wave>svg{
+    animation:desk-current calc(var(--pace,2.65s) * var(--cycle)) calc(var(--lag,0s) + var(--offset,0s)) linear infinite
+  }
+  #desk-app #live-reply[data-activity=reply] #live-wave>svg {animation-play-state:paused}
+  #desk-app #modules [data-activity=done][data-transition=handed] .member-mark::after {animation:desk-checked .28s ease-out}
+}
+#desk-app #live-reply:is([data-activity=paused],[data-activity=permission]) #live-wave,
+#desk-app #modules :is([data-activity=permission],[data-activity=blocked],[data-activity=pausing]) .member-wave{transition:none}
+html[data-motion-paused] #desk-app :is(.activity-wave,.member-wave,.activity-wave>svg,#shelf-glide){transition:none!important;animation:none!important}
+html[data-motion-paused] #desk-app #shelf-glide {opacity:0}
+
+/* A branch is lit by an actual module receipt, and ends at the shared local merge. */
+#desk-app #module-activity>header {justify-content:flex-start;flex-wrap:wrap;min-height:36px;gap:6px 18px}
+#desk-app #module-activity #replay-button {margin-left:auto}
+#desk-app #merge-flow {display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+#desk-app #merge-map {display:block;width:90px;height:32px;flex:none;overflow:visible;fill:none}
+#desk-app #merge-map [data-branch=codex] {color:#5276d0}
+#desk-app #merge-map [data-branch=antigravity] {color:#8963d9}
+#desk-app #merge-map [data-branch=workbuddy] {color:#129988}
+#desk-app #merge-map .merge-track {stroke:currentColor;stroke-width:1.6;opacity:.3}
+#desk-app #merge-map .merge-delivery {stroke:currentColor;stroke-width:2.8;opacity:0;stroke-linecap:round}
+#desk-app #merge-map .merge-port {fill:var(--od-card);stroke:currentColor;stroke-width:1.6}
+#desk-app #merge-map :is([data-state=ready],[data-state=done]) .merge-track {opacity:1}
+#desk-app #merge-map :is([data-state=ready],[data-state=done],[data-state=saved]) .merge-port {fill:currentColor}
+#desk-app #merge-map .merge-joint {transform-box:fill-box;transform-origin:center}
+#desk-app #merge-map .merge-joint circle {fill:var(--od-card);stroke:var(--od-border-strong);stroke-width:1.6}
+#desk-app #merge-map .merge-check {fill:none;stroke:white;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;opacity:0}
+#desk-app #merge-flow[data-stage=done] .merge-check {opacity:1}
+#desk-app #merge-flow[data-stage=done] .merge-joint circle {fill:#128767;stroke:#128767}
+#desk-app #merge-flow[data-stage=done] #merge-caption {font-weight:550;color:var(--hub-green)}
+#desk-app #merge-flow[data-stage=ready] .merge-joint circle {stroke:var(--hub-blue)}
+#desk-app #merge-flow[data-stage=blocked] #merge-caption {color:var(--od-ring-bad,#be3c55)}
+#desk-app #modules .member-head {align-items:center;flex-direction:row;gap:4px 11px}
+#desk-app #modules .member-indicator {display:inline-grid;align-items:center;justify-items:start}
+#desk-app #modules .member-indicator>* {grid-area:1/1}
+#desk-app #modules .member-ack {
+  display:inline-flex;gap:4px;align-items:center;white-space:nowrap;font-size:12px;font-weight:550;line-height:1.65;
+  color:color-mix(in srgb,var(--member-color) 68%,var(--ink));border-radius:8px;
+  padding:0 7px;background:color-mix(in srgb,var(--member-color) 9%,var(--od-card))
+}
+#desk-app #modules .member-ack::before {
+  content:"";width:7px;height:4px;transform:translateY(-1px) rotate(-45deg);
+  border-left:1.6px solid currentColor;border-bottom:1.6px solid currentColor
+}
+#desk-app #modules [data-activity=retry] .member-mark::after {background:var(--od-ring-bad,#be3c55);animation:none}
+#desk-app #modules :is([data-activity=retry],[data-activity=pausing],[data-activity=permission]) .member-indicator {display:none}
+@media(max-width:720px){
+  #desk-app #module-activity>header {gap:2px 10px;min-height:32px;margin-bottom:5px}
+  #desk-app #module-overview {font-size:14px}
+  #desk-app #merge-flow {font-size:12px;gap:5px}
+  #desk-app #merge-map {width:65px;height:28px}
+  #desk-app #modules>[data-member] {
+    grid-template-columns:29px minmax(0,1fr) auto;grid-template-rows:auto minmax(39px,auto);
+    gap:1px 9px;padding:7px 0;align-content:start
+  }
+  #desk-app #modules>[data-member]:not(:last-child)::after {top:42px;bottom:-1px;left:14px}
+  #desk-app #modules .member-mark {width:29px;height:29px}
+  #desk-app #modules .member-head {gap:2px 7px}
+  #desk-app #modules .member-head>strong {font-size:14px}
+  #desk-app #modules .member-tools {gap:2px}
+  #desk-app #modules .member-ack {padding:0 4px}
+  #desk-app #modules .member-wave {width:clamp(47px,100vw - 320px,64px);height:22px}
+  #desk-app #modules .member-body {line-height:1.46;gap:0 8px;align-content:start}
+  #desk-app #modules .member-action {font-size:13.5px}
+  #desk-app #modules :is(.member-paths,.member-receipt) {font-size:11.75px;line-height:1.5}
+}
+
+
+
+/* The rest of the blueprint styles load only on request. */
+#desk-app #room-workspace main {position:relative}
+#desk-app #room-workspace:not([data-view=room]) #blueprint-toggle,
+#desk-app.compact #blueprint-toggle,
+#desk-app #blueprint-toggle[hidden],#desk-app #blueprint-panel[hidden] {display:none}
+#desk-app #blueprint-toggle {display:inline-flex;align-items:center;justify-content:center;flex:none;gap:6px;color:var(--ink);font-size:12px;font-weight:530;box-shadow:none;border:0;border-radius:9px;padding:6px 9px;min-height:31px;white-space:nowrap;background:var(--od-card-subtle)}
+#desk-app #blueprint-toggle:hover {background:var(--od-hover)}
+#desk-app #blueprint-toggle[aria-expanded=true] {color:var(--hub-blue);background:var(--hub-soft)}
+#desk-app #blueprint-panel {position:absolute;inset:0;z-index:4;min-width:0;min-height:0;background:var(--od-card);color:var(--ink);overflow:auto;overscroll-behavior:contain;container-type:inline-size}
+#desk-app #blueprint-panel[aria-busy=true] {padding:40px}
+#desk-app #room-workspace #blueprint-panel:not([hidden]) + .content {visibility:hidden;pointer-events:none}
+@media(max-width:1100px){
+  #desk-app #room-workspace .toolbar-left:has(#blueprint-toggle:not([hidden])) #chat-meta {position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+}
+@media(max-width:720px){
+  #desk-app #room-workspace .toolbar-left:has(#blueprint-toggle:not([hidden])) #chat-location {max-width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #desk-app #blueprint-toggle {padding:4px 6px;gap:4px}
+}
+@media(max-width:510px){
+  #desk-app #room-workspace .toolbar-left:has(#blueprint-toggle:not([hidden])) #chat-location {position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+  #desk-app #blueprint-toggle svg {width:15px;height:15px}
+}
+@media(max-width:365px){
+  #desk-app #blueprint-toggle svg {display:none}
+}
+
+/* The moving layer is decorative. Body text and the accessible label never fade. */
+#desk-app :is(#live-phase,.member-action,.bp-action):has(.desk-glint) {position:relative}
+#desk-app .desk-glint {position:absolute;inset:0;display:block;overflow:clip;pointer-events:none;user-select:none;line-height:inherit}
+#desk-app #live-reply {--glint-tone:var(--hub-blue);--lag:-.08s}
+#desk-app #live-reply[data-activity=tool] {--glint-tone:#00758c}
+:root[data-desk-scheme=dark] #desk-app #live-reply[data-activity=tool] {--glint-tone:#7ae8ee}
+#desk-app #modules [data-member] {--glint-tone:var(--member-color)}
+#desk-app #blueprint-panel [data-person] {--glint-tone:var(--bp-hue)}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  @keyframes desk-glint {
+    0% {transform:translateX(-100%);opacity:.32}
+    20%,42% {opacity:1}
+    60%,100% {transform:translateX(100%);opacity:.15}
+  }
+  @keyframes desk-ink {
+    0% {transform:translateX(100%)}
+    60%,100% {transform:translateX(-100%)}
+  }
+  @keyframes desk-ellipsis {
+    0%,58%,100% {opacity:.27;transform:translateY(0)}
+    22% {opacity:1;transform:translateY(-2px)}
+  }
+  /* The two equal and opposite translations keep the colored copy on the
+     original baseline. Only the soft window moves across the word. */
+  :root:not([data-motion-paused]) #desk-app .desk-band {
+    display:block;width:max-content;max-width:100%;font:inherit;line-height:inherit;
+    mask-image:linear-gradient(104deg,transparent 7%,#000 45%,#000 55%,transparent 93%);
+    animation:desk-glint 2.55s var(--lag,0s) ease-in-out infinite
+  }
+  :root:not([data-motion-paused]) #desk-app .desk-band::before {
+    content:attr(data-word);display:block;color:var(--glint-tone);
+    font:inherit;line-height:inherit;white-space:inherit;letter-spacing:inherit;
+    animation:desk-ink 2.55s var(--lag,0s) ease-in-out infinite
+  }
+  :root:not([data-motion-paused]) #desk-app #live-reply:is([data-activity=waiting],[data-activity=queued],[data-activity=starting]) .desk-glint i {
+    position:absolute;left:calc(var(--word-end) + 4px);top:64%;width:3px;height:3px;
+    background:var(--glint-tone);border-radius:50%;opacity:.27;
+    animation:desk-ellipsis 1.24s ease-in-out var(--dot-delay,0s) infinite
+  }
+  #desk-app .desk-glint i:nth-child(2) {margin-left:5px;--dot-delay:.15s}
+  #desk-app .desk-glint i:nth-child(3) {margin-left:10px;--dot-delay:.30s}
+}
+#desk-app #room-workspace :is(.content[inert],[data-motion-away]) *,
+#desk-app #room-workspace :is(.content[inert],[data-motion-away]) *::before,
+#desk-app #room-workspace :is(.content[inert],[data-motion-away]) *::after {animation-play-state:paused!important}
+
+
+/* The caret follows the final inline run. It never changes line height. */
+#desk-app #live-reply:not([data-activity="reply"]) #live-reply-text .stream-paragraph:last-child::after {
+  content:none;
+  animation:none;
+}
+:root[data-motion-paused] #desk-app #live-reply-text:not([hidden]) .stream-paragraph:last-child::after {
+  animation:none;
+}
+#desk-app #live-reply-text .stream-paragraph::selection,
+#desk-app #live-reply-text .stream-paragraph span::selection {
+  background:color-mix(in srgb,var(--hub-blue) 24%,transparent);
+  color:var(--ink);
+}
+
+/* Layers retain their existing transform, opacity, edge mask and stop rules. */
+#desk-app :is(#live-reply[data-agent=codex],#modules [data-member=codex],#blueprint-panel .bp-member[data-agent=codex]) .activity-wave {
+  --wave-deep:#1946bf;--wave-light:#27a8f4
+}
+#desk-app :is(#live-reply[data-agent=antigravity],#modules [data-member=antigravity],#blueprint-panel .bp-member[data-agent=antigravity]) .activity-wave {
+  --wave-deep:#4933c0;--wave-light:#ac7bfa
+}
+#desk-app :is(#live-reply[data-agent=workbuddy],#modules [data-member=workbuddy],#blueprint-panel .bp-member[data-agent=workbuddy]) .activity-wave {
+  --wave-deep:#007858;--wave-light:#28c998
+}
+:root[data-desk-scheme=dark] #desk-app :is(#live-reply[data-agent=codex],#modules [data-member=codex],#blueprint-panel .bp-member[data-agent=codex]) .activity-wave {
+  --wave-deep:#618aff;--wave-light:#68d7ff
+}
+:root[data-desk-scheme=dark] #desk-app :is(#live-reply[data-agent=antigravity],#modules [data-member=antigravity],#blueprint-panel .bp-member[data-agent=antigravity]) .activity-wave {
+  --wave-deep:#967dff;--wave-light:#dfbaff
+}
+:root[data-desk-scheme=dark] #desk-app :is(#live-reply[data-agent=workbuddy],#modules [data-member=workbuddy],#blueprint-panel .bp-member[data-agent=workbuddy]) .activity-wave {
+  --wave-deep:#20b98a;--wave-light:#89f6cb
+}
+#desk-app .activity-wave>svg stop:first-child {stop-color:var(--wave-deep,#425ff0)}
+#desk-app .activity-wave>svg stop:last-child {stop-color:var(--wave-light,#04a7c4)}
+#desk-app .activity-wave>svg>.wave-line {stroke-width:.9;stroke-opacity:.43}
+#desk-app :is(#live-reply[data-agent],#modules [data-member],#blueprint-panel .bp-member[data-agent]) .activity-wave>svg>.wave-line {
+  stroke:var(--wave-deep,currentColor)
+}
+#desk-app :is(#live-reply[data-activity=tool],#modules [data-activity=tool],#blueprint-panel [data-pulse=tool]) .activity-wave>svg>.wave-line {
+  stroke-width:1.38;stroke-opacity:.88
+}
+
+/* The built-in white transparent glyph, fill and one-pixel rim are inverted together.
+   Keep the existing outer dimensions and leave all status rings on their own parents. */
+#desk-app :is(
+  #connections .agent-node,
+  #room-workspace #roster button[data-agent="codex"],
+  #home-quota-groups .quota-group,
+  #access-list .access-row,
+  #model-matrix .model-card-head,
+  #app-studio .hub-owners,
+  #app-studio .hub-tabs,
+  #usage-workspace .meter-icon,
+  #transcript [data-author="codex"],
+  #live-reply,
+  #modules .member-mark,
+  #blueprint-panel .bp-member-head
+) img[src="icons/codex.png"] {
+  box-sizing:border-box;
+  object-fit:contain;
+  border-radius:50%;
+  padding:0;
+  background:#000;
+  border:1px solid #fff;
+  filter:invert(1);
+}
+/* One composited stroke on focus or send. The input keeps its layout and hit target. */
+#desk-app #composer .compose-rail {
+  position:absolute;display:block;bottom:0;inset-inline:18px;height:2px;pointer-events:none;overflow:hidden;
+  contain:paint;border-radius:2px
+}
+#desk-app #composer .compose-beam {
+  display:block;width:32%;height:100%;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--beam-a,#4354df),var(--beam-b,#12b2ba),transparent)
+}
+#desk-app #composer .compose-beam[data-owner=codex] {--beam-a:#1946bf;--beam-b:#27a8f4}
+#desk-app #composer .compose-beam[data-owner=workbuddy] {--beam-a:#007858;--beam-b:#28c998}
+#desk-app #composer .compose-beam[data-owner=antigravity] {--beam-a:#4933c0;--beam-b:#ac7bfa}
+
+/* The button stays put. Every painted circle, including the receive pulse and
+   keyboard outline, fits inside the reserved hit area. Avatar artwork is independent. */
+#desk-app:not(.compact) #connection-slot {
+  display:flex;flex:none;min-width:max-content;padding:0;
+  --connection-hit:44px;--connection-size:30px
+}
+#desk-app #connection-slot #connections {gap:0}
+#desk-app #connection-slot .agent-node {
+  box-sizing:border-box;display:grid;place-items:center;flex:none;width:var(--connection-hit);
+  height:var(--connection-hit);margin:0;padding:0;gap:0;border:none;outline:none;cursor:pointer
+}
+#desk-app #connection-slot .agent-node b {
+  box-sizing:border-box;width:var(--connection-size);height:var(--connection-size);
+  background:var(--od-card-subtle);border:none;border-radius:50%;box-shadow:none
+}
+#desk-app #connection-slot .agent-node:hover b {transform:none;box-shadow:none;background:var(--od-hover)}
+#desk-app #connections .agent-node {
+  --ring-rest:#dce2ec;--ring-focus:#2551bf;--ring-ok:#078564;--ring-warn:#b27100;--ring-bad:#cf4141;
+  --ring-base:var(--od-card,#fff)
+}
+#desk-app #connections [data-agent=codex] {--ring-from:#1946bf;--ring-to:#36bcff;--ring-period:1.82s;--ring-lag:-.26s}
+#desk-app #connections [data-agent=workbuddy] {--ring-from:#007858;--ring-to:#37d9a3;--ring-period:2.11s;--ring-lag:-1.31s}
+#desk-app #connections [data-agent=antigravity] {--ring-from:#5034c8;--ring-to:#bc8aff;--ring-period:1.64s;--ring-lag:-.77s}
+:root[data-desk-scheme=dark] #desk-app #connections .agent-node,#desk-app.compact #connections .agent-node {
+  --ring-rest:#3d4758;--ring-focus:#c0dcff;--ring-ok:#53e1ad;--ring-warn:#ffc65a;--ring-bad:#ff8088;
+  --ring-base:#151922
+}
+:root[data-desk-scheme=dark] #desk-app #connections [data-agent=codex],#desk-app.compact #connections [data-agent=codex] {--ring-from:#4b79ff;--ring-to:#7de1ff}
+:root[data-desk-scheme=dark] #desk-app #connections [data-agent=workbuddy],#desk-app.compact #connections [data-agent=workbuddy] {--ring-from:#0ba779;--ring-to:#82f9cc}
+:root[data-desk-scheme=dark] #desk-app #connections [data-agent=antigravity],#desk-app.compact #connections [data-agent=antigravity] {--ring-from:#8768ff;--ring-to:#e2bcff}
+#desk-app #connections .agent-node b {
+  position:relative;animation:none;transition:none;outline:none;transform:none;box-shadow:none
+}
+#desk-app #connections .node-ring {display:none;animation:none}
+#desk-app #connections .agent-node:focus-visible {outline:none}
+#desk-app #connections .agent-node:focus-visible b {outline:2px solid var(--ring-focus);outline-offset:1px}
+#desk-app #connections .agent-node b::before,#desk-app #connections .agent-node b::after {
+  position:absolute;box-sizing:border-box;pointer-events:none;border-radius:50%
+}
+#desk-app #connections .agent-node b::before {
+  content:"";inset:-1px;border:1px solid var(--ring-rest)
+}
+#desk-app #connections .agent-node:is(:hover,.selected) b::before {border-color:color-mix(in srgb,var(--ring-from) 65%,var(--ring-rest))}
+#desk-app #connections .agent-node[data-ring=offline] b::before {
+  border:none;background:repeating-conic-gradient(var(--ring-rest) 0 10deg,transparent 10deg 18deg);
+  mask-image:radial-gradient(farthest-side,transparent calc(100% - 1.3px),#000 calc(100% - .9px),#000 calc(100% - .4px),transparent)
+}
+#desk-app #connections .agent-node:is([data-ring=running],[data-ring=warn],[data-ring=error],[data-ring-phase]) b::before {
+  border:none;
+  mask-image:radial-gradient(farthest-side,transparent calc(100% - 2.55px),#000 calc(100% - 1.85px),#000 calc(100% - .52px),transparent)
+}
+#desk-app #connections .agent-node[data-ring=running] b::before {
+  /* Keep the stationary icon out of the rotating layer at fractional DPI. */
+  z-index:2;
+  background:conic-gradient(transparent 52%,color-mix(in srgb,var(--ring-from) 23%,transparent) 61%,var(--ring-from) 82%,var(--ring-to) 99.5%,transparent),var(--ring-rest)
+}
+#desk-app #connections .agent-node[data-ring-phase=reply] b::before {opacity:.55}
+#desk-app #connections .agent-node[data-ring=done]:not([data-ring-phase]) b::before {border:2px solid var(--ring-ok)}
+#desk-app #connections .agent-node:is([data-ring=warn],[data-ring-phase=permission],[data-ring-phase=paused]) b::before {background:var(--ring-warn)}
+#desk-app #connections .agent-node:is([data-ring=error],[data-ring-phase=blocked],[data-ring-phase=tool-error]) b::before {background:var(--ring-bad)}
+#desk-app #connections .agent-node:is([data-ring=done],[data-ring=warn],[data-ring=error],[data-ring-phase=permission],[data-ring-phase=blocked],[data-ring-phase=tool-error],[data-ring-phase=paused]) b::after {
+  content:"";right:-1px;bottom:-1px;width:10px;height:10px;z-index:2;
+  border:1px solid var(--ring-base);background:var(--ring-ok)
+}
+#desk-app #connections .agent-node:is([data-ring=warn],[data-ring-phase=permission],[data-ring-phase=paused]) b::after {
+  background:linear-gradient(var(--ring-base),var(--ring-base)) 33% 50%/1px 4px no-repeat,
+             linear-gradient(var(--ring-base),var(--ring-base)) 67% 50%/1px 4px no-repeat,var(--ring-warn)
+}
+#desk-app #connections .agent-node:is([data-ring=error],[data-ring-phase=blocked],[data-ring-phase=tool-error]) b::after {
+  background:linear-gradient(var(--ring-base),var(--ring-base)) center/5px 1.5px no-repeat,var(--ring-bad)
+}
+@keyframes desk-ring-turn {to{transform:rotate(1turn)}}
+@keyframes desk-ring-receive {
+  0% {transform:scale(.86);opacity:.1}
+  38% {transform:scale(1.08);opacity:.92}
+  100% {transform:scale(1.11);opacity:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root:not([data-motion-paused]) #desk-app #connections .agent-node[data-ring=running]:is(:not([data-ring-phase]),[data-ring-phase=reply]) b::before {
+    animation:desk-ring-turn var(--ring-period) linear var(--ring-lag) infinite
+  }
+  :root:not([data-motion-paused]) #desk-app #connections .agent-node.receiving:is([data-ring=running],[data-ring=idle]):is(:not([data-ring-phase]),[data-ring-phase=reply]) b::after {
+    content:"";inset:-1px;border:1.6px solid var(--ring-to);z-index:3;
+    animation:desk-ring-receive .52s cubic-bezier(.22,1,.36,1) both
+  }
+  :root:not([data-motion-paused]) #desk-app:not(.compact) #connection-slot .agent-node b {
+    transition:background-color .16s ease,transform .17s cubic-bezier(.22,.77,.3,1)
+  }
+  :root:not([data-motion-paused]) #desk-app:not(.compact) #connection-slot .agent-node:active b {transform:scale(.95)}
+}
+/* Rows of the small mask, input and ring textures are shared between all
+   messages. Inactive, permission, error and submitted states keep their marks. */
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  :root[data-motion-tiles] #desk-app .activity-wave,
+  :root[data-motion-tiles]:not([data-motion-paused]) #desk-app .desk-band {
+    mask-image:var(--desk-masks);mask-size:100% 200%;mask-repeat:no-repeat
+  }
+  :root[data-motion-tiles]:not([data-motion-paused]) #desk-app .desk-band {mask-position:0% 100%}
+  :root[data-motion-tiles] #desk-app #composer .compose-beam {
+    background:var(--desk-beams) 0% var(--beam-row,0%)/100% 400% no-repeat
+  }
+  .compose-beam[data-owner=codex] {--beam-row:33.333333%}
+  .compose-beam[data-owner=antigravity] {--beam-row:66.666667%}
+  .compose-beam[data-owner=workbuddy] {--beam-row:100%}
+  #connections [data-agent=codex] {--ring-col:0%}
+  #connections [data-agent=antigravity] {--ring-col:50%}
+  #connections [data-agent=workbuddy] {--ring-col:100%}
+  :root[data-desk-scheme=dark] #connections,#desk-app.compact #connections {--ring-row:100%}
+  :root[data-motion-tiles] #desk-app #connections .agent-node[data-ring=running]:is(:not([data-ring-phase]),[data-ring-phase=reply]) b::before {
+    background:var(--desk-rings) var(--ring-col) var(--ring-row,0%)/300% 200% no-repeat;mask:none
+  }
+}
+@media(forced-colors:active){
+  #desk-app #connections .agent-node b::before {mask:none;background:none;border:1px solid ButtonText}
+  #desk-app #connections .agent-node[data-ring=running] b::before {border:2px solid Highlight;border-left-color:transparent}
+  #desk-app #connections .agent-node:focus-visible b {outline-color:Highlight}
+}
+/* Compact HUD retains the native 96×332 and 376×416 layouts. */
+#desk-app.compact .hud-capsule {max-width:100%;padding-block:32px 6px}
+#desk-app.compact #connections {width:100%;padding:0;gap:14px;--hud-size:54px}
+#desk-app.compact #connections .agent-node {
+  width:min(74px,100%);height:calc(var(--hud-size) + 19px);gap:4px;grid-template-rows:var(--hud-size) 15px
+}
+#desk-app.compact #connections .agent-node b {width:var(--hud-size);height:var(--hud-size);border:0}
+#desk-app.compact #connections .agent-node span {line-height:15px}
+#desk-app.compact #connections .agent-node.selected b {outline:2px solid var(--ring-to);outline-offset:1px}
+@layer base {
+  #desk-app.compact #connections .agent-node b {transform:none!important;box-shadow:none!important;outline:none!important}
+  #desk-app.compact #connections .agent-node.selected b {outline:2px solid var(--ring-to)!important;outline-offset:1px}
+  #desk-app.compact #connections .agent-node:focus-visible b {outline:2px solid var(--ring-focus)!important;outline-offset:1px}
+}
+@media(max-height:300px){
+  #desk-app.compact .hud-capsule {padding-block:36px 1px}
+  #desk-app.compact #connections {gap:9px;--hud-size:44px}
+  #desk-app.compact #connections .agent-node {height:61px;gap:2px}
+}
+/* Keep commands and the three fixed buttons independently reachable. */
+@media(max-width:980px){
+  #desk-app:not(.compact) #room-workspace .toolbar.desk-nav {padding-inline:8px;gap:4px}
+  #desk-app #room-workspace .toolbar-left {gap:4px}
+  #desk-app .desk-controls {gap:1px;flex:none}
+  #desk-app .desk-controls #monitor {font-size:12px;padding:4px}
+  #desk-app .desk-controls .theme-picker {position:relative;width:30px;padding:3px}
+  #desk-app .desk-controls .theme-picker .theme-dot {
+    display:block;flex:none;width:15px;height:15px;border-radius:50%;background:linear-gradient(130deg,#56befc,#5559ed 55%,#c27ded)
+  }
+  #desk-app .desk-controls .theme-picker #desk-theme {position:absolute;inset:0;opacity:0;width:100%;height:100%;max-width:none;cursor:pointer}
+  #desk-app .desk-controls .theme-picker:focus-within {outline:2px solid var(--hub-blue)}
+  #desk-app .toolbar-left #jump-team {font-size:12px;padding:3px 5px;white-space:nowrap}
+  #desk-app #blueprint-toggle {padding:4px 6px;gap:4px}
+}
+@media(max-width:720px){
+  #desk-app:not(.compact) #connection-slot {--connection-hit:40px;--connection-size:26px}
+}
+@media(max-width:360px){
+  #desk-app:not(.compact) #room-workspace {--bar:86px}
+}
+@media(max-width:560px),(min-width:721px) and (max-width:790px){
+  #desk-app:not(.compact) #room-workspace[data-view=room]:has(.toolbar :is(#thread-options,#blueprint-toggle,#jump-team):not([hidden])) {--bar:86px}
+}
+@media(max-width:560px),(min-width:721px) and (max-width:790px){
+  #desk-app:not(.compact) #room-workspace[data-view=room]:has(.toolbar :is(#thread-options,#blueprint-toggle,#jump-team):not([hidden])) .toolbar.desk-nav {
+    display:grid;grid-template-columns:minmax(0,1fr) max-content 34px;grid-template-rows:38px 42px;gap:0 4px;align-content:center
+  }
+}
+@media(max-width:360px){
+  #desk-app:not(.compact) #room-workspace .toolbar.desk-nav {
+    display:grid;grid-template-columns:minmax(0,1fr) max-content 34px;grid-template-rows:38px 42px;gap:0 4px;align-content:center
+  }
+}
+@media(max-width:560px),(min-width:721px) and (max-width:790px){
+  #desk-app #room-workspace .toolbar-left {grid-area:1/1/2/3}
+  #desk-app #room-workspace .desk-controls {grid-area:2/1/3/2;justify-self:start}
+  #desk-app #room-workspace #connection-slot {grid-area:2/2/3/4;justify-self:end}
+  #desk-app #room-workspace .toolbar #toggle-inspector {grid-area:1/3/2/4;justify-self:end}
+  #desk-app #room-workspace .toolbar-left:has(#blueprint-toggle:not([hidden])) #chat-location {
+    position:static;width:auto;height:auto;clip-path:none;max-width:none;flex:1;min-width:0
+  }
+}
+@media(max-width:335px){
+  #desk-app:not(.compact) #room-workspace .toolbar.desk-nav {padding-inline:5px;column-gap:2px}
+  #desk-app:not(.compact) #connection-slot {--connection-hit:38px}
+}

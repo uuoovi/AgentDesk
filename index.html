@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN" data-desk-theme="lake" data-desk-scheme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 协作台</title>
+  <link rel="icon" type="image/png" href="icons/agent-desk.png">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="workspace.css">
+  <script src="vendor/marked.umd.js" defer></script>
+  <script src="vendor/purify.min.js" defer></script>
+  <script src="vendor/highlight.min.js" defer></script>
+  <link rel="stylesheet" href="chat-ui.css">
+  <link rel="stylesheet" href="hub.css">
+  <script src="source-guard.js" defer></script>
+  <script src="chat-ui.js" defer></script>
+  <script src="hub.js" defer></script>
+  <script src="team-insights.js" defer></script>
+  <script src="workspace.js" defer></script>
+  <script src="room.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body id="desk-app">
+  <dialog id="access-dialog" aria-labelledby="access-title" aria-describedby="access-description">
+    <header><h2 id="access-title">助手权限</h2><button type="button" id="close-access" aria-label="关闭权限设置" data-icon="close"></button></header>
+    <p id="access-description">分别设置每位助手在协作台内的权限上限。</p>
+    <div class="access-presets" role="group" aria-label="快捷权限预设">
+      <button type="button" data-access-preset="workspace">全部项目执行</button>
+      <button type="button" data-access-preset="read">全部只读</button>
+      <button type="button" id="reset-access" hidden>还原修改</button>
+    </div>
+    <div id="access-list"></div>
+    <p class="access-note">降低权限会限制旧任务的后续调用。提高权限请新建任务。正在参与任务的助手请先暂停再调整。</p>
+    <p class="access-note">单次授权、联网设置和原客户端限制仍生效。这里不修改系统权限。</p>
+    <p hidden role="alert" id="access-error"></p>
+    <footer><button type="button" id="cancel-access">取消</button><button type="button" id="save-access">保存权限</button></footer>
+  </dialog>
+  <dialog id="self-dialog" aria-labelledby="self-title">
+    <form id="self-form">
+      <header><h2 id="self-title">自我开发</h2><button type="button" id="self-close" aria-label="关闭自我开发" data-icon="close"></button></header>
+      <p>先检查现有功能，再决定是否开发。只复制允许修改的产品源码，不交出账号、对话库或当前项目。</p>
+      <label for="self-request">想让协作台怎么改？</label>
+      <textarea id="self-request" required maxlength="6000" rows="4" placeholder="例如，为历史对话增加按助手筛选，保留原有搜索和归档功能。" autofocus></textarea>
+      <fieldset id="self-members" class="self-roles">
+        <legend>指定成员 <small>可选 · 留空自动分工</small></legend>
+        <label><input type="checkbox" value="codex"> Codex</label>
+        <label><input type="checkbox" value="antigravity"> Antigravity</label>
+        <label><input type="checkbox" value="workbuddy"> WorkBuddy</label>
+      </fieldset>
+      <p id="self-scope" role="status" aria-live="polite"></p>
+      <div class="self-links"><button type="button" id="self-prior" hidden>查看上次记录</button><button type="button" id="self-try-again" hidden>重新规划并确认额度</button></div>
+      <label class="self-choice" id="self-authorize" hidden><input type="checkbox" id="self-consent" required><span id="self-consent-text"></span></label>
+      <p role="alert" id="self-error" hidden></p>
+      <footer><button type="button" id="self-cancel">取消</button><button type="button" id="self-preview">本机预检</button><button type="submit" id="self-confirm" hidden disabled>开始自我开发</button></footer>
+    </form>
+  </dialog>
+  <dialog id="commands" aria-labelledby="commands-title">
+    <header class="command-heading"><h2 id="commands-title">快速操作</h2><button type="button" id="close-commands" aria-label="关闭快速操作">关闭 <kbd aria-hidden="true">Esc</kbd></button></header>
+    <input id="command-search" type="search" autocomplete="off" placeholder="搜索操作或最近任务" aria-label="搜索操作或最近任务" autofocus>
+    <div id="command-results" aria-label="搜索结果"></div>
+    <p class="command-hint"><kbd>↑</kbd> <kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开</p>
+  </dialog>
+  <div id="chat-menu" popover="auto" aria-label="对话操作"></div>
+  <dialog id="chat-dialog" aria-labelledby="chat-dialog-title">
+    <h2 id="chat-dialog-title"></h2>
+    <p id="chat-dialog-hint"></p>
+    <input id="chat-title-input" aria-label="对话标题" maxlength="80" autocomplete="off">
+    <footer><button type="button" id="chat-cancel">取消</button><button type="button" id="chat-confirm">确认</button></footer>
+  </dialog>
+  <div id="room-workspace" class="hide-inspector" data-view="room">
+  <button id="panel-scrim" aria-label="收起侧栏" hidden></button>
+  <aside class="sidebar" aria-label="历史对话">
+    <span id="shelf-glide" aria-hidden="true"></span>
+    <button class="desk-brand" type="button" data-page="room" aria-current="page" title="返回对话工作区">
+      <img src="icons/agent-desk.png" width="24" height="24" alt="" aria-hidden="true"><span>Agent 协作台</span>
+    </button>
+    <button class="new" id="new" data-icon="plus">新对话<kbd aria-hidden="true">Ctrl I</kbd></button>
+    <nav class="studio-links" aria-label="项目管理">
+      <button id="hub-tasks" type="button" data-hub="tasks" data-icon="board">任务看板<span class="hub-count" id="hub-pending" hidden></span></button>
+      <button id="hub-flows" type="button" data-hub="flows" data-icon="flow">工作流</button>
+      <button id="hub-files" type="button" data-hub="files" data-icon="box">交付物</button>
+      <button id="hub-models" type="button" data-hub="models" data-icon="layers">模型中心</button>
+      <button type="button" data-page="usage" data-icon="bars">用量分析</button>
+    </nav>
+    <label class="find-box" data-icon="search"><input type="search" id="filter-history" placeholder="搜索历史对话" aria-label="搜索任务"></label>
+    <div class="history-header"><h2 id="shelf-name">历史对话</h2><button type="button" data-shelf="current" hidden data-icon="back">返回</button></div>
+    <nav id="history" aria-label="任务记录"></nav>
+    <footer class="history-links">
+      <button type="button" data-shelf="archive" data-icon="archive">已归档</button>
+      <button type="button" data-shelf="trash" data-icon="trash">回收站</button>
+    </footer>
+  </aside>
+  <header class="toolbar desk-nav">
+      <div class="toolbar-left">
+        <button type="button" id="toggle-sidebar" class="icon-only" data-icon="panel" aria-label="对话侧栏" title="显示或隐藏对话侧栏"></button>
+        <span class="desk-crumb">工作空间</span><span aria-hidden="true" class="crumb-sep">/</span>
+        <span id="view-location" class="location" hidden></span>
+        <span class="location" id="chat-location">新对话</span>
+        <span id="chat-meta" hidden></span>
+        <button type="button" id="thread-options" class="icon-only" data-icon="more" aria-label="当前对话操作" hidden></button>
+        <button type="button" id="blueprint-toggle" data-icon="network" aria-controls="blueprint-panel" aria-expanded="false" hidden><span>协作蓝图</span></button>
+        <button type="button" id="jump-team" aria-controls="team-insights" hidden>分工与用量</button>
+        <div id="adapter-strip" class="adapter-strip" aria-label="官方 CLI 接入状态"></div>
+      </div>
+    <div class="desk-controls">
+      <button id="access-fallback" type="button" disabled aria-label="助手权限" aria-haspopup="dialog" aria-controls="access-dialog" title="助手权限"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 3.5 4.5v5c0 4.3 3.7 7.1 6.5 8.5 2.8-1.4 6.5-4.2 6.5-8.5v-5Z"/><path d="m7.2 9.9 2 2 3.8-4"/></svg></button>
+      <button type="button" id="open-commands" class="command-trigger" aria-label="快速操作" aria-haspopup="dialog" aria-keyshortcuts="Control+K" title="快速操作（Ctrl+K）">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>搜索</span><kbd aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <label class="theme-picker" title="切换界面主题">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span class="theme-label">主题</span>
+        <select id="desk-theme" aria-label="视觉主题">
+          <option value="lake">雾白 · 极简</option>
+          <option value="classic">经典 · 松林</option>
+          <option value="flowers">花月 · 胭脂</option>
+          <option value="garden">花窗 · 青瓷</option>
+          <option value="daylight">晴巷 · 黛青</option>
+          <option value="ribbon">风绫 · 紫烟</option>
+          <option value="starlight">星弦 · 暗夜</option>
+        </select>
+      </label>
+      <button type="button" id="monitor" aria-pressed="false">悬浮</button>
+    </div>
+    <div id="connection-slot" aria-label="实时助手状态"></div>
+        <button type="button" id="toggle-inspector" class="icon-only" data-icon="inspector" aria-label="协作详情" title="显示或隐藏助手和用量"><span>协作详情</span></button>
+  </header>
+  <main>
+      <section id="app-studio" aria-labelledby="hub-title" hidden>
+        <div id="hub-main">
+          <div class="hub-scroll" id="hub-scroll">
+            <div class="hub-return"><button id="hub-close" type="button" data-icon="back" aria-label="返回对话" title="返回对话（Esc）">返回对话</button></div>
+        <div class="hub-heading"><div><h2 id="hub-title" tabindex="-1">任务中心</h2><p id="hub-description"></p></div><div id="hub-actions"></div></div>
+        <p id="hub-error" role="alert" hidden></p>
+        <div id="hub-status" role="status" hidden></div>
+        <div id="hub-body"></div>
+          </div>
+        </div>
+      </section>
+      <section id="usage-workspace" aria-label="用量分析" hidden><!-- usage-fragment --></section>
+      <section id="blueprint-panel" aria-label="协作蓝图" hidden></section>
+    <div class="content">
+      <div id="thread-scroll" tabindex="-1">
+        <div class="thread-body">
+          <div class="title"><div>
+            <svg id="home-art" viewBox="0 0 456 136" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="wave-ink" x1="0" y1="0" gradientUnits="userSpaceOnUse" x2="456" y2="20"><stop stop-color="#56dcea" stop-opacity="0"/><stop offset=".22" stop-color="#4aa6ff"/><stop offset=".55" stop-color="#3156f4"/><stop offset=".79" stop-color="#8d68ff"/><stop offset="1" stop-color="#a682f4" stop-opacity="0"/></linearGradient>
+                <linearGradient id="wave-soft" x1="0" y1="0" gradientUnits="userSpaceOnUse" x2="456" y2="0"><stop stop-color="#4075ff" stop-opacity="0"/><stop offset=".5" stop-color="#5085ff" stop-opacity=".67"/><stop offset=".76" stop-color="#2bc4dd"/><stop offset="1" stop-color="#4bc4f9" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g id="home-traces" stroke-width="1.1" stroke-linecap="round"></g>
+            </svg>
+            <h1 id="heading">想一起做点什么？</h1><p id="subtitle">选择助手，写下目标，或从一个工作流开始。</p></div><span id="budget" hidden></span></div>
+          <button type="button" id="self-result" hidden aria-live="polite"></button>
+          <button type="button" id="branch-parent" data-icon="branch" hidden></button>
+          <section id="experiment-banner" hidden><span id="experiment-hint"></span><button id="fork-latest" type="button">从最新版本新建自我开发</button></section>
+          <div id="input-summary" hidden></div>
+          <section id="transcript" aria-label="对话记录" aria-live="polite"></section>
+          <section id="live-reply" aria-label="当前回答" hidden>
+            <div id="live-sender"><img alt="" id="live-avatar"><strong id="live-name"></strong><span id="live-phase"></span>
+              <span class="activity-wave" id="live-wave" aria-hidden="true"></span></div>
+            <div id="live-reply-text" hidden></div>
+          </section>
+          <section id="module-activity" aria-labelledby="module-overview" hidden>
+            <header>
+              <h2 id="module-overview"></h2>
+              <div id="merge-flow" hidden><svg id="merge-map" aria-hidden="true" viewBox="0 0 90 32"></svg><span id="merge-caption"></span></div>
+              <button type="button" id="replay-button" aria-pressed="false" hidden>回看执行</button>
+            </header>
+            <div id="replay-controls" hidden>
+              <span id="replay-clock"></span><input type="range" id="replay-offset" aria-label="回看本轮助手执行" min="0" step="1">
+              <span id="replay-end"></span>
+            </div>
+            <div id="modules" hidden></div>
+            <p id="replay-note" hidden></p>
+          </section>
+          <div class="thread-evidence">
+            <details id="run-log" hidden><summary><span id="run-trigger">执行记录</span></summary><p id="job-line"></p><div id="execution"></div></details>
+          <details id="team-insights" hidden>
+            <summary id="team-caption"></summary>
+          <p id="team-cost" hidden></p>
+            <p id="team-round" hidden></p>
+            <div id="team-lines"></div>
+            <p id="team-tokens"></p><p id="team-loss" hidden></p>
+            <p id="team-footnote"></p>
+          </details>
+          </div>
+
+          <div id="artifacts" hidden></div>
+          <section id="delivery" hidden><strong>已通过独立验收</strong><p id="delivery-path"></p><button id="open-delivery" type="button" hidden>打开文件夹</button><button id="copy-delivery" type="button">复制交付目录</button></section>
+        </div>
+      </div>
+      <div class="compose-area">
+        <div id="archive-banner" hidden><span>这条对话已归档</span><button id="unarchive-active" type="button">取消归档并继续</button></div>
+        <section id="flow-strip" aria-label="流程进度" hidden></section>
+        <button type="button" id="latest" hidden data-icon="down" aria-label="回到最新消息"></button>
+        <section id="task-progress" aria-live="polite" hidden>
+          <div><strong id="task-progress-title"></strong><p id="task-progress-detail"></p></div>
+          <div><button id="focus-follow-up" type="button" hidden>去补充</button><select id="manual" aria-label="手动转交" hidden></select><button id="self-retry" type="button" hidden>确认补做</button><button id="retry-in-place" type="button" hidden>继续执行</button></div>
+        </section>
+        <div id="taskActions" hidden><button id="pause" hidden>暂停</button><button id="resume" hidden>继续任务</button><button id="stop">停止任务</button><button id="another">新对话</button></div>
+        <form id="composer">
+          <div class="compose-modes">
+            <div id="roster" aria-label="选择助手"></div>
+      <div class="prefs">
+        <label class="switch"><input id="auto" type="checkbox" role="switch"><span>自动协作</span></label>
+        <label class="limit"><input id="limit" type="number" min="1" placeholder="不限" aria-label="每任务自动协作次数，留空为不限"><span>次 / 任务</span></label>
+            </div>
+          </div>
+          <p id="review-hint" hidden role="status">只读评估 · 按分工提供内置源码节选，跳过工作目录和历史对话，本机汇总。</p>
+          <p id="image-hint" hidden>将使用 Codex 在项目中生成图片。可用性取决于客户端和模型权限，生成成功后可预览和下载。</p>
+          <p id="archive-hint" hidden role="status"><span></span> <button type="button" id="archive-copy" hidden>创建可编辑副本</button></p>
+          <div id="team-settings">
+            <label id="strategy-wrap" hidden>调度策略<select id="strategy"><option value="balanced">均衡</option><option value="quality">质量优先</option><option value="economy">节省额度</option></select></label>
+            <label id="team-option" title="勾选后由主助手决定是否派活，默认由系统分工。"><input id="team-mode" type="checkbox" aria-label="主助手派活">主助手派活</label>
+            <label id="parallel-option" title="三位成员各自开发不同模块，再合并并验证。"><input id="parallel" type="checkbox">并行开发</label>
+            <label title="允许 WorkBuddy 使用 WebSearch 和 WebFetch。其他客户端仍由原生权限控制。"><input id="network" type="checkbox">WorkBuddy 联网</label>
+          </div>
+          <div id="parallel-fields" hidden>
+            <div class="module-head">
+              <label for="parallel-plan">模块分工 <small>可选</small></label>
+              <label title="只做结构和语法检查，不额外发起模型验证"><input type="checkbox" id="local-check">本机初检 · 省额度</label>
+            </div>
+            <textarea id="parallel-plan" rows="2" maxlength="2400" placeholder="例如 Codex 负责数据接口，WorkBuddy 负责文档，Antigravity 负责界面"></textarea>
+            <details id="module-scope">
+              <summary>文件分工与共享接口 <span id="scope-count">自动检测冲突</span></summary>
+              <div class="scope-editor">
+                <label>Codex<input id="module-codex" placeholder="engine.js" maxlength="2000"></label>
+                <label>Antigravity<input id="module-antigravity" placeholder="index.html、style.css、app.js" maxlength="2000"></label>
+                <label>WorkBuddy<input id="module-workbuddy" placeholder="storage.js、README.md" maxlength="2000"></label>
+              </div>
+              <div class="module-head">
+                <small>用顿号分隔相对路径。文件不能交叉分配。</small>
+                <div><button type="button" id="module-template">网页模板</button><button type="button" id="module-clear">清除清单</button></div>
+              </div>
+              <label for="web-contract">共享接口 <small>可编辑或清空，已有项目遵循原接口</small></label>
+              <textarea id="web-contract" rows="3" maxlength="2600" placeholder="三个人共用的数据格式、函数名、调用方式…"></textarea>
+            </details>
+            <p id="module-feedback" role="status"></p>
+            <p id="parallel-preview"></p>
+          </div>
+          <div class="compose-box">
+            <div id="output-choice" role="status" hidden>
+              <span id="output-note"></span>
+              <button id="create-output" type="button" data-icon="folder">新建目录并交付</button>
+              <button id="suggest-image" type="button" data-icon="image">用 Codex 生成图片</button>
+            </div>
+            <div id="source-needed" role="status" hidden><div>先提供要检查的工程</div><p>选择本机项目文件夹，或拖入文件夹、ZIP 或源码。材料就绪后再发送。</p>
+              <button id="source-project" type="button" data-icon="folder">选择项目</button><button id="source-upload" type="button" data-icon="clip">上传材料</button>
+              <button id="source-advice" type="button" hidden>仅看图分析</button>
+            </div>
+            <div id="workspace-chip" hidden data-icon="folder"><span id="workspace-label" hidden></span><button type="button" id="unset-workspace" title="移除项目" aria-label="移除项目" data-icon="close"></button></div>
+            <input id="prompt-picker" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+            <input id="attachment-picker" type="file" multiple hidden>
+            <input id="folder-picker" type="file" webkitdirectory multiple hidden>
+            <ul id="draft-attachments" class="attachment-list" aria-label="待发送附件" hidden></ul>
+            <label class="sr-only" for="prompt">任务内容</label>
+            <textarea id="prompt" rows="2" maxlength="48000" placeholder="描述你的任务，拖入文件或粘贴截图…"></textarea>
+            <div class="composer-footer">
+              <div class="attachment-tools">
+                <button type="button" id="add-attachment" data-icon="clip" aria-label="添加附件" title="添加附件，也可拖放或粘贴截图"></button>
+                <button type="button" id="more-attachments" data-icon="chevron" aria-label="更多导入方式" popovertarget="import-menu" title="添加文件夹或导入提示词"></button>
+                <div id="import-menu" popover="auto">
+                  <button type="button" id="add-folder" data-icon="folder">添加文件夹</button>
+                  <button type="button" id="import-prompt" data-icon="text" title="从 .md 或 .txt 文件追加提示词正文">导入提示词</button>
+                  <small>最多 4 件，合计 64 MB</small>
+                </div>
+                <button type="button" id="set-workspace" data-icon="folder" title="选择本机项目文件夹"><span>选项目文件夹</span></button>
+              </div>
+              <div id="policy">
+                <label><span class="sr-only">参与方式</span><select id="participation"><option value="solo">独立执行</option><option value="team">指定团队</option><option value="smart">智能调度</option></select></label>
+                <label><span class="sr-only">执行目标</span><select id="goal"><option value="answer">直接回答 · 只读</option><option value="execute" selected>执行任务</option><option value="project">完整项目交付</option></select></label>
+              </div>
+              <details id="model-config" class="model-config">
+                <summary data-icon="sliders" title="模型与推理能力"><span class="sr-only">模型与推理能力</span></summary>
+                <div class="model-pop">
+                  <header><strong>模型与推理能力</strong><button type="button" id="close-models" data-icon="close" aria-label="收起模型设置"></button></header>
+                  <small id="model-summary">跟随官方默认</small>
+                  <p id="model-error" role="alert" hidden></p>
+                  <div id="model-matrix" class="model-matrix" aria-label="各助手模型与推理强度配置"></div>
+                  <p class="cap-note">候选来自客户端。能否调用取决于账号和客户端权限。设置用于新任务。</p><button id="model-records" type="button" data-hub="models">查看模型记录</button><button id="detect" type="button">重新检测模型与额度</button>
+                </div>
+              </details>
+              <div class="composer-actions">
+                <button type="button" id="access-button" disabled aria-label="助手权限" aria-haspopup="dialog" aria-controls="access-dialog" title="单独调整每位助手的访问权限">
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 3.5 4.5v5c0 4.3 3.7 7.1 6.5 8.5 2.8-1.4 6.5-4.2 6.5-8.5v-5Z"/><path d="m7.2 9.9 2 2 3.8-4"/></svg>
+                  <span>助手权限</span>
+                </button>
+                <button type="submit" id="send" aria-label="发送任务" title="发送（Enter），换行（Shift + Enter）">发送任务 <span aria-hidden="true" data-icon="up"></span></button>
+              </div>
+            </div>
+          </div>
+          <div id="policy-note" role="status"></div><button type="button" id="apply-defaults" hidden>本次改用官方默认档位，保留原设置</button>
+          <div class="compose-meta"><span id="selection">按选择顺序派发</span><button type="button" id="thread-model" hidden data-icon="layers">切换模型</button><span id="prompt-count" class="prompt-count">0 / 48,000 字</span></div>
+        </form>
+        <p class="notice" id="notice" role="status"></p>
+      </div>
+      <section id="welcome">
+        <nav class="quick-modes" aria-label="快捷任务">
+          <button id="parallel-starter" type="button" data-icon="branch" title="预填三份文件清单，并使用本机初检"><span>三人做网页<small>分模块并行开发</small></span></button>
+          <button id="quick-review" type="button" data-icon="review" title="复用双人交叉审阅流程，确认后才会调用助手"><span>交叉审阅<small>两位助手分步核对</small></span></button>
+          <button id="generate-image" type="button" aria-pressed="false" data-icon="image"><span>生成图片<small>交给 Codex 创作</small></span></button>
+          <button id="self-start" type="button" data-icon="braces" aria-haspopup="dialog" aria-controls="self-dialog" title="先在本机检查，再按需求选择助手和验收方式"><span>自我开发<small>先检查，按需开发</small></span></button>
+        </nav>
+        <section id="home-quota" class="home-quota" aria-label="剩余额度">
+          <header class="home-quota-head">
+            <div class="home-quota-title">
+              <h2>额度概览</h2>
+              <span id="home-quota-meta" class="home-quota-meta">等待客户端额度同步</span>
+            </div>
+            <button type="button" id="refresh-quota" class="home-quota-refresh" title="重新检测模型与剩余额度" aria-label="刷新剩余额度">刷新额度</button>
+          </header>
+          <div id="home-quota-groups" class="home-quota-groups"></div>
+          <div id="home-quota-notes" class="home-quota-notes" hidden></div>
+        </section>
+        <div id="guide"><p>需要多人分工时，在「独立执行」中切换为指定团队或智能调度。</p><button type="button" id="skip">知道了</button></div>
+      </section>
+    </div>
+  </main>
+  <aside class="inspector" aria-label="交接与用量">
+    <section class="panel route-panel">
+      <header><h2>协作动态</h2><button type="button" id="panel-close" data-icon="close" aria-label="收起协作详情"></button></header>
+      <div class="agent-map" id="agent-map">
+        <div class="wire" aria-hidden="true"></div>
+        <svg id="hud-trail" class="hud-trail" viewBox="0 0 280 106" fill="none" aria-hidden="true" hidden>
+          <path id="hud-trail-path" d="" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3.5 4.5" stroke-linecap="round"/>
+        </svg>
+        <div id="plane" aria-hidden="true" hidden>
+          <svg class="plane-svg" viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path class="plane-wing-top" d="M2.2 4.6L21.8 12L2.2 19.4L6.4 12L2.2 4.6Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.25" stroke-linejoin="round"/>
+            <path class="plane-wing-shade" d="M6.4 12L21.8 12L4.2 18.6L6.4 12Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.05" stroke-linejoin="round"/>
+            <path class="plane-fold" d="M6.4 12L21.8 12" stroke="#334155" stroke-width="1.15" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div id="hud-mail" class="hud-mail" aria-hidden="true" hidden>
+          <svg viewBox="0 0 26 20" width="24" height="18" fill="none">
+            <rect x="1.2" y="1.2" width="23.6" height="17.6" rx="2.4" fill="#eef2f6" stroke="#334155" stroke-width="1.4"/>
+            <path d="M2 2.4L13 11.2L24 2.4" stroke="#334155" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2.2 17.6L9.4 10.8M23.8 17.6L16.6 10.8" stroke="#64748b" stroke-width="1.15" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <aside id="hud-drawer" class="hud-drawer" aria-label="助手详情" hidden>
+          <header class="hud-drawer-head">
+            <div class="hud-drawer-agent">
+              <strong id="hud-drawer-name">Codex</strong>
+              <span id="hud-drawer-badge" class="hud-drawer-badge">在线</span>
+            </div>
+            <button type="button" id="hud-drawer-close" class="hud-drawer-close" title="收起详情" aria-label="收起详情">×</button>
+          </header>
+          <div class="hud-drawer-task" id="hud-drawer-task">
+            <div class="hud-drawer-task-row">
+              <span class="hud-drawer-task-title" id="hud-drawer-task-title">暂无进行中的任务</span>
+              <span class="hud-drawer-task-state" id="hud-drawer-task-state">待命</span>
+            </div>
+            <div class="hud-drawer-task-meta" id="hud-drawer-task-meta">点击下方展开完整协作台以派发任务</div>
+          </div>
+          <div class="hud-tabs"><button id="current-activity">当前任务</button><button id="past-activity">历史活动</button></div><div class="hud-drawer-feed" id="hud-drawer-feed" aria-label="该助手的对话记录"></div>
+          <footer class="hud-drawer-foot">
+            <button type="button" id="hud-open-full" class="hud-open-full">展开完整协作台</button>
+          </footer>
+        </aside>
+        <div class="hud-capsule" id="hud-capsule">
+          <button type="button" id="hud-expand" class="hud-expand" title="展开完整协作台" aria-label="展开完整协作台">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+              <path d="M4 6.5L8 3.5L12 6.5M4 10.5L8 7.5L12 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div id="connections" aria-label="助手连接状态"></div>
+        </div>
+      </div>
+      <div id="relay-metrics" class="relay-metrics" aria-label="协作效率统计">
+        <div><span>实际交接</span><strong id="relay-saved">0 次</strong></div>
+        <div><span>已安装 CLI</span><strong id="relay-online">0 / 3</strong></div>
+      </div>
+      <div id="inspector-prefs"></div>
+      <div id="presence"></div>
+      <p id="route-status" aria-live="polite">等待新的任务</p>
+      <ol id="activity" aria-label="消息送达记录"></ol>
+      <button id="workbuddy-login" class="connect">连接 WorkBuddy CLI</button>
+    </section>
+    <section class="panel usage-panel">
+      <header><h2>近 30 天用量</h2><button id="usage" aria-label="打开完整用量分析">查看详情 →</button></header>
+      <div id="usage-summary"></div>
+      <p id="usage-status">正在读取本机会话记录</p>
+    </section>
+  </aside>
+  </div>
+</body>
+</html>

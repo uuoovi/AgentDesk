@@ -1,0 +1,9 @@
+{
+  "name": "agent-desk-pdf-runtime",
+  "private": true,
+  "version": "2.1.0",
+  "description": "Canvas for rendering scanned PDF previews in the isolated PDF process",
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

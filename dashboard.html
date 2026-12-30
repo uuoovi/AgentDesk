@@ -1,0 +1,327 @@
+<div class="usage-shell" data-usage-root>
+  <section class="usage-hero" aria-label="今日用量和订阅额度">
+    <header class="meter-heading">
+      <div class="meter-heading-copy"><h1>用量分析</h1><span id="meter-freshness"></span></div>
+      <div class="usage-actions" role="toolbar" aria-label="操作工具">
+        <button type="button" class="usage-icon-btn" data-usage-open-cost title="成本细分" aria-label="查看成本细分">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.75"/>
+            <path d="M9 5.2v7.6M11.1 7.1c0-.9-.95-1.5-2.1-1.5s-2.1.6-2.1 1.5c0 1.9 4.2 1.1 4.2 3.1 0 .95-.95 1.6-2.1 1.6s-2.1-.65-2.1-1.6"/>
+          </svg>
+          <span class="usage-btn-label">成本</span>
+        </button>
+
+        <button type="button" class="usage-icon-btn" data-usage-export-csv title="导出 CSV" aria-label="导出当前明细为 CSV">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3.2v8.1M6 8.5l3 3 3-3M3.5 13.8h11"/>
+          </svg>
+          <span class="usage-btn-label">CSV</span>
+        </button>
+
+        <button type="button" class="usage-icon-btn usage-icon-only" data-usage-theme-toggle title="切换明暗主题 (T)" aria-label="切换明暗主题" aria-pressed="false">
+          <svg class="usage-icon-sun" viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="9" r="3.2"/>
+            <path d="M9 2.2v1.5M9 14.3v1.5M2.2 9h1.5M14.3 9h1.5M4.2 4.2l1.1 1.1M12.7 12.7l1.1 1.1M13.8 4.2l-1.1 1.1M5.3 12.7l-1.1 1.1"/>
+          </svg>
+          <svg class="usage-icon-moon" viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.2 10.6A5.6 5.6 0 0 1 7.4 3.8a5.8 5.8 0 1 0 6.8 6.8z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="usage-icon-btn usage-refresh-btn" data-usage-refresh title="刷新扫描数据 (R)" aria-label="手动刷新数据">
+          <svg class="usage-refresh-icon" viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.4 8.2a5.5 5.5 0 1 0 1 4.1"/>
+            <path d="M14.8 4.2v4h-4"/>
+          </svg>
+          <span class="usage-scan-dot" data-usage-scan-dot aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+    <div id="quota-grid" aria-label="今天的本地记录与各客户端订阅剩余额度"></div>
+  </section>
+  <header class="usage-topbar" aria-label="用量分析控制栏">
+    <div class="usage-topbar-left">
+      <nav class="usage-view-tabs" role="tablist" aria-label="分析维度">
+        <button type="button" class="usage-tab is-active" role="tab" aria-selected="true" tabindex="0" data-usage-view="overview">总览</button>
+        <button type="button" class="usage-tab" role="tab" aria-selected="false" tabindex="-1" data-usage-view="models">模型</button>
+        <button type="button" class="usage-tab" role="tab" aria-selected="false" tabindex="-1" data-usage-view="projects">项目</button>
+        <button type="button" class="usage-tab" role="tab" aria-selected="false" tabindex="-1" data-usage-view="sessions">会话</button>
+      </nav>
+    </div>
+
+    <div class="usage-topbar-right">
+      <div class="usage-source-group" role="radiogroup" aria-label="数据来源">
+        <button type="button" class="usage-seg is-active" role="radio" aria-checked="true" data-usage-source="all">全部</button>
+        <button type="button" class="usage-seg" role="radio" aria-checked="false" data-usage-source="codex">Codex</button>
+        <button type="button" class="usage-seg" role="radio" aria-checked="false" data-usage-source="agy">Antigravity</button>
+        <button type="button" class="usage-seg" role="radio" aria-checked="false" data-usage-source="workbuddy">WorkBuddy</button>
+      </div>
+      <select id="origin" class="origin" aria-label="用量归属">
+        <option value="all">所有归属</option><option value="desk">协作台任务</option>
+        <option value="failed">失败或中止</option><option value="独立执行">独立执行</option>
+        <option value="专员">专员</option><option value="求助">求助</option>
+        <option value="独立复核">独立复核</option><option value="主助手整合">主助手整合</option>
+        <option value="恢复">恢复与返修</option><option value="unknown">原客户端或无法归属</option>
+        <option value="parallel">并行与单模块开发</option>
+        <option value="multi">同角色多会话</option>
+        <option value="ambiguous">归属冲突</option>
+      </select>
+      <label><span class="usage-sr-only">日期</span><select data-date-preset><option value="30">近 30 天</option><option value="today">今天</option><option value="yesterday">昨天</option><option value="week">本周</option><option value="7">近 7 天</option><option value="all">全部</option><option value="custom">自定义</option></select></label>
+      <button type="button" id="meter-more" aria-expanded="false" aria-controls="meter-filters">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h6m4 0h6M2 15h8m4 0h4"/><circle cx="10" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>
+        <span>筛选</span>
+      </button>
+    </div>
+    <div class="usage-extra-filters" id="meter-filters" aria-label="报表筛选" hidden>
+      <div class="usage-date-range" role="group" aria-label="起止日期">
+        <label class="usage-sr-only" for="usage-date-start">开始日期</label>
+        <input id="usage-date-start" class="usage-date-input" type="date" data-usage-start aria-label="开始日期">
+        <span class="usage-date-sep" aria-hidden="true">–</span>
+        <label class="usage-sr-only" for="usage-date-end">结束日期</label>
+        <input id="usage-date-end" class="usage-date-input" type="date" data-usage-end aria-label="结束日期">
+        <button type="button" class="usage-date-clear" data-usage-clear-dates title="清除日期范围" aria-label="清除日期范围" hidden>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+      <label>模型 <select data-model-filter><option value="">全部模型</option></select></label>
+      <label>项目 <select data-project-filter><option value="">全部项目</option></select></label>
+      <label>主题 <select data-theme-filter><option value="dark">墨紫</option><option value="light">宣纸</option><option value="pine">松烟</option><option value="night">夜航</option><option value="gold">暮金</option><option value="sand">月砂</option></select></label>
+      <button type="button" data-filter-reset>重置筛选</button>
+    </div>
+  </header>
+
+  <!-- 极简状态横幅（仅在错误或后台扫描进行时显示） -->
+  <div class="usage-banner" data-usage-banner role="status" aria-live="polite" hidden>
+    <span class="usage-banner-dot" aria-hidden="true"></span>
+    <span class="usage-banner-text" data-usage-banner-text></span>
+    <button type="button" class="usage-banner-action" data-usage-banner-retry hidden>重试</button>
+    <button type="button" class="usage-banner-close" data-usage-banner-close aria-label="关闭提示">×</button>
+  </div>
+
+  <!-- 主内容舞台 -->
+  <div class="usage-stage" data-usage-stage>
+    <!-- 加载中骨架状态 -->
+    <section class="usage-state-panel" data-usage-loading-panel aria-live="polite" hidden>
+      <div class="usage-skeleton-kpis" aria-hidden="true">
+        <div class="usage-skeleton-card"></div>
+        <div class="usage-skeleton-card"></div>
+        <div class="usage-skeleton-card"></div>
+        <div class="usage-skeleton-card"></div>
+      </div>
+      <div class="usage-skeleton-grid" aria-hidden="true">
+        <div class="usage-skeleton-panel"></div>
+        <div class="usage-skeleton-panel"></div>
+      </div>
+      <p class="usage-state-caption">正在载入本地用量快照…</p>
+    </section>
+
+    <!-- 空态 / 筛选无结果 / 请求失败状态 -->
+    <section class="usage-empty-panel" data-usage-empty-panel aria-live="polite" hidden>
+      <div class="usage-empty-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="24" cy="24" r="18" stroke-opacity="0.35"/>
+          <circle cx="24" cy="24" r="10" stroke-opacity="0.65"/>
+          <path d="M24 6v6M24 36v6M6 24h6M36 24h6" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="2.2" fill="currentColor"/>
+        </svg>
+      </div>
+      <h2 class="usage-empty-title" data-usage-empty-title>暂无用量记录</h2>
+      <p class="usage-empty-desc" data-usage-empty-desc>点击右上角刷新以扫描本地日志。</p>
+      <div class="usage-empty-actions">
+        <button type="button" class="usage-primary-btn" data-usage-empty-primary>立即刷新</button>
+        <button type="button" class="usage-ghost-btn" data-usage-empty-reset hidden>重置筛选</button>
+      </div>
+    </section>
+
+    <!-- 正常数据仪表盘 -->
+    <div class="usage-content" data-usage-content hidden>
+      <!-- KPI 四联卡 -->
+      <section class="usage-kpi-grid" aria-label="核心指标">
+        <article class="usage-kpi-card">
+          <div class="usage-kpi-head">
+            <span class="usage-kpi-label">总 Token</span>
+            <span class="usage-kpi-tag" data-kpi-token-tag></span>
+          </div>
+          <div class="usage-kpi-value" data-kpi-tokens>0</div>
+          <div class="usage-kpi-sub" data-kpi-tokens-sub>—</div>
+        </article>
+
+        <article class="usage-kpi-card usage-kpi-interactive" tabindex="0" role="button" data-usage-kpi-cost aria-label="查看 API 估算明细">
+          <div class="usage-kpi-head">
+            <span class="usage-kpi-label">API 估价</span>
+            <span class="usage-kpi-tag usage-tag-copper" data-kpi-cost-tag>细分 ↗</span>
+          </div>
+          <div class="usage-kpi-value usage-value-copper" data-kpi-cost>$0.00</div>
+          <div class="usage-kpi-sub" data-kpi-cost-sub>—</div>
+        </article>
+
+        <article class="usage-kpi-card">
+          <div class="usage-kpi-head">
+            <span class="usage-kpi-label" title="本机日志中去重的用量记录数。厂商可能合并多轮生成。">计量记录</span>
+            <span class="usage-kpi-tag" data-kpi-calls-tag></span>
+          </div>
+          <div class="usage-kpi-value" data-kpi-calls>0</div>
+          <div class="usage-kpi-sub" data-kpi-calls-sub>—</div>
+        </article>
+
+        <article class="usage-kpi-card">
+          <div class="usage-kpi-head">
+            <span class="usage-kpi-label" data-kpi-fourth-label>活跃会话</span>
+            <span class="usage-kpi-tag" data-kpi-fourth-tag></span>
+          </div>
+          <div class="usage-kpi-value" data-kpi-fourth>0</div>
+          <div class="usage-kpi-sub" data-kpi-fourth-sub>—</div>
+        </article>
+      </section>
+
+      <!-- 视觉分析双栏：高清趋势图 + 结构分布 -->
+      <section class="usage-visual-grid" aria-label="趋势与结构">
+        <article class="usage-panel usage-trend-panel">
+          <div class="usage-panel-head">
+            <div class="usage-panel-title-wrap">
+              <h2 class="usage-panel-title">消耗趋势</h2>
+              <span class="usage-panel-meta" data-trend-range-label></span>
+            </div>
+            <div class="usage-metric-switch" role="radiogroup" aria-label="趋势指标">
+              <button type="button" class="usage-pill is-active" role="radio" aria-checked="true" data-trend-metric="tokens">Token</button>
+              <button type="button" class="usage-pill" role="radio" aria-checked="false" data-trend-metric="cost">费用</button>
+              <button type="button" class="usage-pill" role="radio" aria-checked="false" data-trend-metric="both">双轴</button>
+            </div>
+          </div>
+
+          <div class="usage-canvas-wrap" data-trend-canvas-wrap>
+            <canvas class="usage-trend-canvas" data-trend-canvas aria-label="每日用量与费用趋势图"></canvas>
+            <div class="usage-chart-tooltip" data-trend-tooltip hidden></div>
+          </div>
+        </article>
+
+        <article class="usage-panel usage-breakdown-panel">
+          <div class="usage-panel-head">
+            <h2 class="usage-panel-title" data-breakdown-title>构成</h2>
+            <span class="usage-panel-meta" data-breakdown-meta></span>
+          </div>
+
+          <div class="usage-breakdown-body">
+            <!-- Token 堆叠构成条 -->
+            <div class="usage-block">
+              <div class="usage-stack-bar" data-token-stack-bar aria-label="Token 构成比例"></div>
+              <ul class="usage-legend-list" data-token-legend></ul>
+            </div>
+
+            <!-- 来源分布 / 当前维度 Top 排行 -->
+            <div class="usage-block usage-block-divider">
+              <div class="usage-subhead">
+                <span class="usage-subhead-label" data-side-list-title>来源占比</span>
+                <span class="usage-subhead-meta" data-side-list-meta></span>
+              </div>
+              <ul class="usage-rank-list" data-side-rank-list></ul>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="meter-attribution" aria-label="协作成本">
+        <div class="meter-split-label"><h2>协作成本</h2><button type="button" data-meter-filter="all">所有归属</button></div>
+        <div id="meter-groups"></div>
+        <p>按日期、来源、模型与项目统计。各项可重叠，点选可查看明细。同一任务、助手和角色关联多个会话，可能来自追问或重试，不能直接认定重复扣费。</p>
+      </section>
+      <!-- 明细表区域 -->
+      <section class="usage-panel usage-table-panel" aria-label="明细列表">
+        <div class="usage-table-toolbar">
+          <div class="usage-panel-title-wrap">
+            <h2 class="usage-panel-title" data-table-title>每日明细</h2>
+            <span class="usage-count-badge" data-table-count>0</span>
+          </div>
+
+          <div class="usage-table-tools">
+            <div class="usage-search-wrap">
+              <svg class="usage-search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.6"/>
+                <path d="M10.6 10.6L14 14"/>
+              </svg>
+              <label class="usage-sr-only" for="usage-search-input">搜索明细</label>
+              <input id="usage-search-input" class="usage-search-input" type="search" data-usage-search placeholder="搜索模型、项目、会话…  /" autocomplete="off" spellcheck="false">
+              <button type="button" class="usage-search-clear" data-usage-search-clear aria-label="清空搜索" hidden>×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="usage-table-scroll">
+          <table class="usage-table" data-usage-table>
+            <thead data-usage-thead></thead>
+            <tbody data-usage-tbody></tbody>
+          </table>
+        </div>
+
+        <div class="usage-table-empty" data-table-empty hidden>
+          <span>当前搜索条件没有匹配记录</span>
+          <button type="button" class="usage-link-btn" data-table-clear-search>清空搜索</button>
+        </div>
+
+        <footer class="usage-table-foot">
+          <span class="usage-foot-meta" data-usage-scanned-meta>未同步</span>
+          <span class="usage-foot-note">Output 已包含 Reasoning · 点击任意行查看成本细分 · CSV 按当前筛选导出，可重复核对口径</span>
+        </footer>
+      </section>
+    </div>
+    <footer class="meter-footnotes">
+      <div id="pricing-status"></div>
+  <nav class="official-help" aria-label="官方用量入口"><span>在官方查看</span>
+    <a href="https://chatgpt.com/codex/settings/usage" target="_blank" rel="noopener noreferrer">Codex 用量 ↗</a>
+    <a href="https://antigravity.google/docs/cli/commands/usage/" target="_blank" rel="noopener noreferrer">Antigravity 额度说明 ↗</a>
+    <a href="https://www.codebuddy.cn/docs/workbuddy/Usage" target="_blank" rel="noopener noreferrer">WorkBuddy 套餐与积分说明 ↗</a>
+  </nav>
+    </footer>
+  </div>
+
+  <!-- 成本细分弹窗 -->
+  <div class="usage-modal-backdrop" data-cost-modal hidden>
+    <div class="usage-modal" role="dialog" aria-modal="true" aria-labelledby="usage-cost-modal-title" tabindex="-1" data-cost-dialog>
+      <header class="usage-modal-head">
+        <div class="usage-modal-title-group">
+          <h2 id="usage-cost-modal-title" class="usage-modal-title" data-modal-title>成本细分</h2>
+          <p class="usage-modal-subtitle" data-modal-subtitle></p>
+        </div>
+        <button type="button" class="usage-modal-close" data-modal-close aria-label="关闭成本弹窗">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="usage-modal-body" data-modal-body>
+        <!-- 顶部 3 项汇总 -->
+        <div class="usage-modal-summary" data-modal-summary></div>
+
+        <!-- 计费维度细分 -->
+        <section class="usage-modal-section">
+          <div class="usage-modal-sec-head">
+            <h3>Token 与计费构成</h3>
+            <span class="usage-modal-sec-note" data-modal-pricing-note></span>
+          </div>
+          <div class="usage-modal-stack" data-modal-charge-list></div>
+          <details class="usage-rate-details"><summary>模型费率与上下文档位</summary><div data-modal-rates></div></details>
+          <nav class="usage-price-links" data-price-links aria-label="价表参考来源" hidden></nav>
+        </section>
+
+        <!-- 模型或来源拆分 -->
+        <section class="usage-modal-section" data-modal-split-section>
+          <div class="usage-modal-sec-head">
+            <h3 data-modal-split-title>模型费用分布</h3>
+            <span class="usage-modal-sec-note" data-modal-split-note></span>
+          </div>
+          <div class="usage-modal-split-list" data-modal-split-list></div>
+        </section>
+
+        <!-- 来源扫描状态 -->
+        <section class="usage-modal-section" data-modal-sources-section hidden>
+          <div class="usage-modal-sec-head">
+            <h3>数据源状态</h3>
+          </div>
+          <div class="usage-modal-sources" data-modal-sources></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

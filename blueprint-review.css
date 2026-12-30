@@ -1,0 +1,45 @@
+#blueprint-panel .br-page {
+  display:grid; gap:14px; grid-template-columns:minmax(0,1fr);
+  width:min(100%,980px); margin:auto; color:var(--ink); overflow-wrap:anywhere;
+}
+#blueprint-panel .br-page :is(p,h2,h3) {margin:0}
+#blueprint-panel .br-page h3 {font-size:14px;color:var(--muted)}
+#blueprint-panel .br-body,
+#blueprint-panel .br-list,
+#blueprint-panel .br-row,
+#blueprint-panel .br-field {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0;
+  padding:0; margin:0; border:none;
+}
+#blueprint-panel .br-row {
+  background:var(--bp-surface); border:1px solid var(--bp-rule); border-radius:16px;
+  padding:clamp(12px,2cqi,20px); box-shadow:var(--bp-shadow);
+}
+#blueprint-panel .br-goal {white-space:pre-wrap; font-size:15px}
+#blueprint-panel .br-fields {
+  display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));
+}
+#blueprint-panel .br-field {color:var(--muted);font-size:13px;gap:6px}
+#blueprint-panel .br-page :is(select,input,textarea) {
+  margin:0; width:100%; min-width:0; max-width:100%; box-sizing:border-box; padding:9px;
+  border:1px solid var(--bp-edge); border-radius:10px;
+  color:var(--ink); background:var(--bp-surface); font:inherit; font-size:14px;
+}
+#blueprint-panel .br-page .br-text {
+  line-height:1.7; min-height:200px; height:44vh; max-height:none;
+  resize:vertical; white-space:pre-wrap; overflow:auto;
+}
+#blueprint-panel .br-actions {display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+#blueprint-panel .br-page button {
+  min-height:36px; border-radius:10px; border:1px solid var(--bp-edge);
+  padding:7px 13px; background:var(--bp-surface); color:var(--ink);
+  justify-self:start; white-space:normal; overflow-wrap:anywhere; max-width:100%;
+}
+#blueprint-panel .br-page button:enabled:hover {background:var(--od-hover)}
+#blueprint-panel .br-page :disabled:not(fieldset) {opacity:.65;cursor:default}
+#blueprint-panel .br-page :focus-visible {outline:2px solid var(--hub-blue); outline-offset:2px}
+#blueprint-panel .br-page :is(#br-save,#br-confirm):enabled {color:var(--hub-blue);border-color:currentColor}
+#blueprint-panel .br-page #br-clear {color:var(--bp-danger)}
+#blueprint-panel .br-row .br-actions {justify-content:space-between}
+#blueprint-panel .br-row .br-actions strong {font-size:13px}
+
